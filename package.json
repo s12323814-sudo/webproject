@@ -1,0 +1,12 @@
+{
+  "name": "safarly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Safarly travel discovery and itinerary planner",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

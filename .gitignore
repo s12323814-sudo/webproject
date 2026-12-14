@@ -1,0 +1,5 @@
+node_modules/
+safarly.sqlite
+safarly.sqlite-shm
+safarly.sqlite-wal
+.env

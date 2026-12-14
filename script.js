@@ -10,9 +10,6 @@ const destinations = [
         name: "Santorini",
         country: "Greece",
         category: "Island Escape",
-        price: 450,
-        company: "Blue Sky Travel",
-        visits: 9850,
         image: "images/santorini.jpg",
         gallery: [
             "images/santorini.jpg",
@@ -26,9 +23,6 @@ const destinations = [
         name: "Swiss Alps",
         country: "Switzerland",
         category: "Nature & Adventure",
-        price: 680,
-        company: "World Explorer",
-        visits: 7200,
         image: "images/swiss-alps.jpg",
         gallery: [
             "images/swiss-alps.jpg",
@@ -42,9 +36,6 @@ const destinations = [
         name: "Wadi Rum",
         country: "Jordan",
         category: "Desert Adventure",
-        price: 150,
-        company: "Desert Tours",
-        visits: 6100,
         image: "images/wadi-rum.jpg",
         gallery: [
             "images/wadi-rum.jpg",
@@ -58,9 +49,6 @@ const destinations = [
         name: "Venice",
         country: "Italy",
         category: "Romantic Escape",
-        price: 520,
-        company: "Dream Travel",
-        visits: 5500,
         image: "images/venice.jpg",
         gallery: [
             "images/venice.jpg",
@@ -74,9 +62,6 @@ const destinations = [
         name: "Dubai",
         country: "UAE",
         category: "City Experience",
-        price: 390,
-        company: "Skyline Travel",
-        visits: 4300,
         image: "images/dubai.jpg",
         gallery: [
             "images/dubai.jpg",
@@ -90,9 +75,6 @@ const destinations = [
         name: "Bali",
         country: "Indonesia",
         category: "Tropical Paradise",
-        price: 750,
-        company: "Paradise Holidays",
-        visits: 3800,
         image: "images/bali.jpg",
         gallery: [
             "images/bali.jpg",
@@ -106,9 +88,6 @@ const destinations = [
         name: "Petra",
         country: "Jordan",
         category: "Historical",
-        price: 120,
-        company: "Desert Tours",
-        visits: 3200,
         image: "images/petra.jpg",
         gallery: [
             "images/petra.jpg",
@@ -122,9 +101,6 @@ const destinations = [
         name: "Maldives",
         country: "Maldives",
         category: "Beach Escape",
-        price: 900,
-        company: "Blue Sky Travel",
-        visits: 2900,
         image: "images/maldives.jpg",
         gallery: [
             "images/maldives.jpg",
@@ -138,9 +114,6 @@ const destinations = [
         name: "Paris",
         country: "France",
         category: "City & Romance",
-        price: 590,
-        company: "Dream Travel",
-        visits: 8400,
         image: "images/paris.jpg",
         gallery: [
             "images/paris.jpg",
@@ -154,9 +127,6 @@ const destinations = [
         name: "Cappadocia",
         country: "Turkey",
         category: "Balloon & Valleys",
-        price: 310,
-        company: "Anatolia Wings",
-        visits: 6450,
         image: "images/cappadocia.jpg",
         gallery: [
             "images/cappadocia.jpg",
@@ -170,9 +140,6 @@ const destinations = [
         name: "Kyoto",
         country: "Japan",
         category: "Culture & Temples",
-        price: 820,
-        company: "Zen Horizon Travel",
-        visits: 5900,
         image: "images/kyoto.jpg",
         gallery: [
             "images/kyoto.jpg",
@@ -186,9 +153,6 @@ const destinations = [
         name: "Marrakech",
         country: "Morocco",
         category: "Cultural Oasis",
-        price: 340,
-        company: "Atlas Journeys",
-        visits: 4750,
         image: "images/marrakech.jpg",
         gallery: [
             "images/marrakech.jpg",
@@ -202,44 +166,42 @@ const destinations = [
 
 // 1B. SPECIAL DISCOUNT DEALS & RICH NOTIFICATIONS
 
-const PROMO_DEALS = [
-    {
-        destinationId: 1,
-        discountPercent: 25,
-        code: "SAFAR25",
-        badge: "FLASH DEAL · 25% OFF",
-        headingPrefix: "Golden Sunset Escape to",
-        description: "Limited seasonal discount on our most-loved island getaway — whitewashed cliffside stays and unforgettable caldera sunsets.",
-        image: "images/santorini.jpg"
-    },
-    {
-        destinationId: 3,
-        discountPercent: 20,
-        code: "DESERT20",
-        badge: "DESERT SPECIAL · 20% OFF",
-        headingPrefix: "Starlit Red Dunes in",
-        description: "Save on Bedouin desert camps, sunset 4x4 jeep safaris, and authentic campfire dinners under crystal-clear desert skies.",
-        image: "images/wadi-rum.jpg"
-    },
-    {
-        destinationId: 6,
-        discountPercent: 15,
-        code: "BALI15",
-        badge: "TROPICAL OFFER · 15% OFF",
-        headingPrefix: "Emerald Retreat to",
-        description: "Unwind among lush rice terraces, hidden waterfalls, and serene wellness sanctuaries with special seasonal savings.",
-        image: "images/bali.jpg"
-    }
+const DESTINATION_PHOTOS = [
+    "assets/coast.svg", "assets/mountains.svg", "assets/desert.svg",
+    "assets/city.svg", "assets/city.svg", "assets/coast.svg",
+    "assets/desert.svg", "assets/coast.svg", "assets/city.svg",
+    "assets/desert.svg", "assets/city.svg", "assets/desert.svg"
 ];
+destinations.forEach((place, index) => {
+    place.image = DESTINATION_PHOTOS[index];
+    place.gallery = [place.image];
+});
 
-function getDealForDestination(destId) {
-    return PROMO_DEALS.find(deal => deal.destinationId === Number(destId)) || null;
+const PROMO_DEALS = [];
+let companyOffers = [];
+
+function getOffersForDestination(place) {
+    const name = normalizeSearchText(place.name);
+    const area = normalizeSearchText(localStorage.getItem("safarlyDepartureArea") || "");
+    return companyOffers.filter(offer => {
+        const destinationMatch = normalizeSearchText(offer.destination) === name ||
+            (normalizeSearchText(offer.country) === normalizeSearchText(place.country) &&
+                normalizeSearchText(offer.destination).includes(name));
+        const areaMatch = !area || normalizeSearchText(offer.departureArea) === area;
+        return destinationMatch && areaMatch;
+    });
 }
 
-function getDiscountedBasePrice(place) {
-    const deal = getDealForDestination(place.id);
-    if (!deal) return place.price;
-    return Math.round(place.price * (1 - deal.discountPercent / 100));
+function formatCurrencyAmount(amount, currency) {
+    try {
+        return new Intl.NumberFormat(navigator.language || "en", {
+            style: "currency",
+            currency,
+            maximumFractionDigits: 2
+        }).format(amount);
+    } catch {
+        return `${Number(amount).toFixed(2)} ${currency}`;
+    }
 }
 
 function getRichToastContainer() {
@@ -381,12 +343,12 @@ function showAuthForm(type) {
 // 3B. FULL-SCREEN AUTH INTERACTIONS (SLOW AUTO CROSSFADE, EYE TOGGLE, STRENGTH METER, DEMO LOGIN)
 (function initAuthEnhancements() {
     const AUTH_SCENES = [
-        "images/hero-about.jpg",
-        "images/santorini.jpg",
-        "images/swiss-alps.jpg",
-        "images/wadi-rum.jpg",
-        "images/maldives.jpg",
-        "images/venice.jpg"
+        "assets/mountains.svg",
+        "assets/coast.svg",
+        "assets/mountains.svg",
+        "assets/desert.svg",
+        "assets/coast.svg",
+        "assets/city.svg"
     ];
 
     // Preload scenic backgrounds for completely smooth transitions
@@ -627,14 +589,14 @@ function updateHomeBadgesAndGreeting() {
     if (weatherText) {
         weatherText.textContent = tripsCount > 0
             ? `${tripsCount} ${tripsCount === 1 ? "trip" : "trips"} in your planner`
-            : "Flash Deal: 25% off Santorini";
+            : "Browse current offers from travel companies";
     }
 
     const trips = getTrips();
     const pulseTrip = document.getElementById("pulseNextTrip");
     if (pulseTrip) {
         pulseTrip.textContent = trips.length > 0
-            ? `${trips[0].name} (${formatSitePrice(parseTripUsdPrice(trips[0].price))}) · ${trips.length} total`
+            ? `${trips[0].name} (${formatCurrencyAmount(Number(trips[0].amount) || parseTripUsdPrice(trips[0].price), trips[0].currency || "USD")}) · ${trips.length} total`
             : "No trips yet — start planning";
     }
 
@@ -647,10 +609,8 @@ function updateHomeBadgesAndGreeting() {
 }
 
 function openPromoPopup() {
-    const modal = document.getElementById("promoDealModal");
-    if (!modal) return;
-    renderPromoDeal(activeDealIdx);
-    modal.classList.add("show");
+    const offers = document.getElementById("homeCompanyOffers");
+    if (offers) offers.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function formatSitePrice(usdAmount) {
@@ -696,16 +656,11 @@ function showApp() {
     updateHomeBadgesAndGreeting();
     renderDestinations();
 
-    if (localStorage.getItem("travelPromoSeen") !== "1" && window.location.hash !== "#profile") {
-        localStorage.setItem("travelPromoSeen", "1");
-        setTimeout(openPromoPopup, 350);
-    }
 }
 
 function logout() {
 
     localStorage.removeItem("travelUser");
-    localStorage.removeItem("travelPromoSeen");
     document.documentElement.classList.remove("safarly-authed");
 
     document.getElementById("mainApp").style.display = "none";
@@ -783,12 +738,6 @@ function toggleFavorite(id) {
 let currentSort = "popular";
 let currentVibe = "all";
 
-const DESTINATION_RATINGS = {
-    1: 4.9, 2: 4.9, 3: 4.8, 4: 4.8,
-    5: 4.7, 6: 4.9, 7: 4.9, 8: 5.0,
-    9: 4.8, 10: 4.9, 11: 4.9, 12: 4.8
-};
-
 const DESTINATION_VIBES = {
     1: "beach",
     2: "nature",
@@ -830,7 +779,7 @@ function getSearchMatches(rawQuery) {
     if (!q) return [...destinations];
     return destinations.filter(place => {
         const haystack = normalizeSearchText(
-            `${place.name} ${place.country} ${place.company} ${place.category} ${DESTINATION_SEARCH_ALIASES[place.id] || ""}`
+            `${place.name} ${place.country} ${place.category} ${getOffersForDestination(place).map(offer => offer.companyName).join(" ")} ${DESTINATION_SEARCH_ALIASES[place.id] || ""}`
         );
         return haystack.includes(q);
     });
@@ -841,17 +790,17 @@ function renderDestinations() {
     let list = getSearchMatches(document.getElementById("searchInput").value);
 
     if (currentVibe === "deals") {
-        list = list.filter(place => Boolean(getDealForDestination(place.id)));
+        list = list.filter(place => getOffersForDestination(place).length > 0);
     } else if (currentVibe !== "all") {
         list = list.filter(place => DESTINATION_VIBES[place.id] === currentVibe);
     }
 
     if (currentSort === "popular") {
-        list.sort((a, b) => b.visits - a.visits);
+        list.sort((a, b) => getOffersForDestination(b).length - getOffersForDestination(a).length);
     }
 
     if (currentSort === "cost") {
-        list.sort((a, b) => getDiscountedBasePrice(a) - getDiscountedBasePrice(b));
+        list.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     if (currentSort === "favorites") {
@@ -867,9 +816,10 @@ function renderDestinations() {
         list.map(place => {
 
             const liked = favorites.includes(place.id);
-            const deal = getDealForDestination(place.id);
-            const finalPrice = getDiscountedBasePrice(place);
-            const rating = (DESTINATION_RATINGS[place.id] || 4.8).toFixed(1);
+            const offers = getOffersForDestination(place);
+            const offerPreview = offers.slice(0, 2).map(offer =>
+                `<span class="destination-offer-price">${formatCurrencyAmount(offer.price, offer.currency)} <small>· ${escapeHTML(offer.companyName)}</small></span>`
+            ).join("");
 
             return `
             <article class="destination-card">
@@ -879,10 +829,6 @@ function renderDestinations() {
                     <img src="${place.image}" alt="${place.name}">
 
                     <span class="country-tag">${place.country}</span>
-
-                    ${deal ? `<span class="deal-card-tag">${deal.discountPercent}% OFF · ${deal.code}</span>` : ""}
-
-                    <span class="card-rating-badge"><i class="fa-solid fa-star"></i> ${rating}</span>
 
                     <button class="favorite-btn ${liked ? "liked" : ""}"
                         onclick="toggleFavorite(${place.id})">
@@ -903,13 +849,13 @@ function renderDestinations() {
                     <div class="card-info">
 
                         <div class="info-item price">
-                            <span>${deal ? "Offer price" : "Starting price"}</span>
-                            <strong>${deal ? `<span class="card-old-price">${formatSitePrice(place.price)}</span>` : ""}${formatSitePrice(finalPrice)}</strong>
+                            <span>Reviewed company offers</span>
+                            <strong>${offers.length ? `${offers.length} available` : "Not listed yet"}</strong>
                         </div>
 
                         <div class="info-item">
-                            <span>Travel agency</span>
-                            <strong>${place.company}</strong>
+                            <span>Price per person</span>
+                            <strong>${offerPreview || "No company quote yet"}</strong>
                         </div>
 
                     </div>
@@ -917,8 +863,8 @@ function renderDestinations() {
                     <div class="card-footer">
 
                         <span class="visits">
-                            <i class="fa-solid fa-eye"></i>
-                            ${place.visits.toLocaleString()} visits
+                            <i class="fa-solid fa-building"></i>
+                            ${offers.length ? `${offers.length} reviewed offers` : "Company offers coming soon"}
                         </span>
 
                         <button class="details-btn"
@@ -934,6 +880,60 @@ function renderDestinations() {
             `;
 
         }).join("");
+}
+
+function renderHomeCompanyOffers() {
+    const container = document.getElementById("homeCompanyOffers");
+    if (!container) return;
+    const area = normalizeSearchText(localStorage.getItem("safarlyDepartureArea") || "");
+    const visibleOffers = area
+        ? companyOffers.filter(offer => normalizeSearchText(offer.departureArea) === area)
+        : companyOffers;
+    if (!visibleOffers.length) {
+        container.innerHTML = `
+            <div class="company-offers-empty">
+                <i class="fa-solid fa-building"></i>
+                <h3>${area ? "No reviewed offers for this area yet" : "No reviewed offers yet"}</h3>
+                <p>${area ? "Try another departure area, or check back when a local company adds its prices." : "Offers appear here after a travel company submits its price and booking link and Safarly reviews the source."}</p>
+                <a class="primary-action-btn" href="experiences.html">Browse company offers</a>
+            </div>`;
+        return;
+    }
+    container.innerHTML = visibleOffers.slice(0, 3).map(offer => `
+        <article class="home-exp-card company-home-card">
+            <div class="home-exp-media company-home-art">
+                <span class="home-exp-cat">${escapeHTML(offer.category)}</span>
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="home-exp-body">
+                <small>${escapeHTML(offer.destination)}, ${escapeHTML(offer.country)} · From ${escapeHTML(offer.departureArea)} · ${Number(offer.durationHours)} hours</small>
+                <h3>${escapeHTML(offer.title)}</h3>
+                <div class="home-exp-foot">
+                    <strong>${formatCurrencyAmount(offer.price, offer.currency)} <span>/ person · ${escapeHTML(offer.companyName)}</span></strong>
+                    <a class="home-exp-go" href="${escapeHTML(offer.offerUrl)}" target="_blank" rel="noopener noreferrer">Book with company →</a>
+                </div>
+            </div>
+        </article>`).join("");
+}
+
+async function loadCompanyOffers() {
+    const container = document.getElementById("homeCompanyOffers");
+    if (!container) return;
+    try {
+        const response = await fetch("/api/offers", { headers: { Accept: "application/json" } });
+        if (!response.ok) throw new Error("Company offers are temporarily unavailable.");
+        const data = await response.json();
+        companyOffers = Array.isArray(data.offers) ? data.offers : [];
+        renderHomeCompanyOffers();
+        renderDestinations();
+    } catch (error) {
+        container.innerHTML = `
+            <div class="company-offers-empty" role="status">
+                <i class="fa-solid fa-circle-info"></i>
+                <h3>Company offers could not be loaded</h3>
+                <p>${escapeHTML(error.message)} Start the Safarly server with <code>npm start</code> and refresh.</p>
+            </div>`;
+    }
 }
 
 
@@ -1016,19 +1016,19 @@ document.querySelectorAll(".filter-btn").forEach(button => {
                 </div>
                 <div class="tsd-list">
                     ${visible.map(place => {
-                        const deal = getDealForDestination(place.id);
-                        const finalPrice = getDiscountedBasePrice(place);
-                        const rating = (DESTINATION_RATINGS[place.id] || 4.8).toFixed(1);
+                        const offers = getOffersForDestination(place);
+                        const priceLabel = offers.length
+                            ? `${offers.length} reviewed ${offers.length === 1 ? "offer" : "offers"}`
+                            : "No company offer listed";
                         return `
                             <button type="button" class="tsd-item" data-dest-id="${place.id}">
                                 <img src="${place.image}" alt="${escapeHTML(place.name)}">
                                 <div class="tsd-item-info">
-                                    <strong>${escapeHTML(place.name)} ${deal ? `<em class="tsd-deal">-${deal.discountPercent}%</em>` : ""}</strong>
+                                    <strong>${escapeHTML(place.name)}</strong>
                                     <span><i class="fa-solid fa-location-dot"></i> ${escapeHTML(place.country)} · ${escapeHTML(place.category)}</span>
                                 </div>
                                 <div class="tsd-item-right">
-                                    <strong>${formatSitePrice(finalPrice)}</strong>
-                                    <small><i class="fa-solid fa-star"></i> ${rating}</small>
+                                    <strong>${priceLabel}</strong>
                                 </div>
                             </button>
                         `;
@@ -1104,6 +1104,7 @@ document.querySelectorAll(".filter-btn").forEach(button => {
 // 13. DESTINATION DETAILS
 
 let selectedDestination = null;
+let selectedCompanyOffer = null;
 
 function showDetails(id) {
 
@@ -1118,8 +1119,10 @@ function showDetails(id) {
     document.getElementById("detailDescription").textContent =
         place.description;
 
-    document.getElementById("detailVisits").textContent =
-        place.visits.toLocaleString() + " visits";
+    const offers = getOffersForDestination(place);
+    document.getElementById("detailVisits").textContent = offers.length
+        ? `${offers.length} reviewed offers from travel companies`
+        : "No reviewed company offer is listed for this destination yet.";
 
     document.getElementById("detailCountry").textContent =
         place.country;
@@ -1131,17 +1134,13 @@ function showDetails(id) {
 
     const agencySelect = document.getElementById("agencySelect");
 
-    const agencies = [
-        { name: place.company, extra: 0 },
-        { name: "Premium Travel", extra: 45 },
-        { name: "Budget Holidays", extra: -25 }
-    ];
-
-    agencySelect.innerHTML = agencies.map(agency => `
-        <option value="${agency.extra}">
-            ${agency.name}
-        </option>
-    `).join("");
+    agencySelect.innerHTML = offers.length
+        ? offers.map(offer => `
+            <option value="${Number(offer.id)}">
+                ${escapeHTML(offer.companyName)} · ${formatCurrencyAmount(offer.price, offer.currency)}
+            </option>
+        `).join("")
+        : `<option value="">No reviewed company offers yet</option>`;
 
     calculateTripPrice();
 
@@ -1159,58 +1158,43 @@ function calculateTripPrice() {
 
     if (!selectedDestination) return;
 
-    const departure = document.getElementById("departureLocation").value;
-
-    const agencyExtra = Number(
-        document.getElementById("agencySelect").value
-    );
-
-    // Illustrative transportation estimates
-    const transportCosts = {
-        Nablus: 35,
-        Ramallah: 30,
-        Jerusalem: 20,
-        Amman: 15
-    };
-
-    const transport = transportCosts[departure];
-    const deal = getDealForDestination(selectedDestination.id);
-    const discountedBase = getDiscountedBasePrice(selectedDestination);
-    const savings = selectedDestination.price - discountedBase;
-
+    const offerId = Number(document.getElementById("agencySelect").value);
+    selectedCompanyOffer = getOffersForDestination(selectedDestination)
+        .find(offer => Number(offer.id) === offerId) || null;
+    const estimatedEl = document.getElementById("estimatedPrice");
+    const planButton = document.getElementById("planTripBtn");
     const dealBanner = document.getElementById("dealAppliedBanner");
-    if (dealBanner) {
-        if (deal) {
-            dealBanner.hidden = false;
-            document.getElementById("dealAppliedText").textContent =
-                `Special ${deal.discountPercent}% discount applied (Save ${formatSitePrice(savings)} / person)`;
-            document.getElementById("dealAppliedCode").textContent = deal.code;
-        } else {
-            dealBanner.hidden = true;
-        }
+    if (dealBanner) dealBanner.hidden = true;
+    if (!selectedCompanyOffer) {
+        estimatedEl.textContent = "Not available";
+        estimatedEl.dataset.amount = "";
+        estimatedEl.dataset.currency = "";
+        document.getElementById("priceExplanation").textContent =
+            "This is a destination preview, not a company offer. Browse Experiences for current reviewed offers.";
+        planButton.disabled = true;
+        planButton.innerHTML = '<i class="fa-solid fa-building"></i> No company offer available';
+        return;
     }
 
-    const total =
-        discountedBase + transport + agencyExtra;
-
-    const estimatedEl = document.getElementById("estimatedPrice");
-    estimatedEl.textContent = formatSitePrice(total);
-    estimatedEl.dataset.baseUsd = String(total);
-
-    const signedAgency = window.SafarlyCurrency
-        ? window.SafarlyCurrency.formatSigned(agencyExtra)
-        : (agencyExtra >= 0 ? "+" : "-") + formatSitePrice(Math.abs(agencyExtra));
-
-    document.getElementById("priceExplanation").textContent = deal
-        ? `Offer base ${formatSitePrice(discountedBase)} (was ${formatSitePrice(selectedDestination.price)}, ${deal.discountPercent}% off with ${deal.code}) + estimated transport ${formatSitePrice(transport)} + agency adjustment ${signedAgency}.`
-        : "Base package " + formatSitePrice(selectedDestination.price) +
-          " + estimated transport " + formatSitePrice(transport) +
-          " + agency adjustment " + signedAgency +
-          ". Illustrative estimate per person.";
+    estimatedEl.textContent = formatCurrencyAmount(selectedCompanyOffer.price, selectedCompanyOffer.currency);
+    estimatedEl.dataset.amount = String(selectedCompanyOffer.price);
+    estimatedEl.dataset.currency = selectedCompanyOffer.currency;
+    document.getElementById("priceExplanation").textContent =
+        `Price supplied by ${selectedCompanyOffer.companyName}: ${formatCurrencyAmount(selectedCompanyOffer.price, selectedCompanyOffer.currency)} per person. This company price is not converted or combined with estimated travel costs.`;
+    planButton.disabled = false;
+    planButton.innerHTML = '<i class="fa-solid fa-calendar-plus"></i> Add company offer to My Trips <i class="fa-solid fa-arrow-right"></i>';
 }
 
 document.getElementById("departureLocation")
-    .addEventListener("change", calculateTripPrice);
+    .addEventListener("change", function() {
+        const selectedArea = this.selectedOptions[0]?.textContent.trim();
+        if (selectedArea) {
+            localStorage.setItem("safarlyDepartureArea", selectedArea);
+            renderDestinations();
+            renderHomeCompanyOffers();
+        }
+        calculateTripPrice();
+    });
 
 document.getElementById("agencySelect")
     .addEventListener("change", calculateTripPrice);
@@ -1225,13 +1209,14 @@ function getTrips() {
 document.getElementById("planTripBtn").addEventListener("click", function() {
 
     if (!selectedDestination) return;
+    if (!selectedCompanyOffer) {
+        window.location.href = "experiences.html";
+        return;
+    }
 
     const departure = document.getElementById("departureLocation").value;
-    const agency = document.getElementById("agencySelect").selectedOptions[0].text;
-    const estimatedEl = document.getElementById("estimatedPrice");
-    const baseUsd = Number(estimatedEl.dataset.baseUsd) || parseTripUsdPrice(estimatedEl.textContent);
-    const price = "$" + baseUsd;
-    const deal = getDealForDestination(selectedDestination.id);
+    const agency = selectedCompanyOffer.companyName;
+    const price = formatCurrencyAmount(selectedCompanyOffer.price, selectedCompanyOffer.currency);
 
     const trips = getTrips();
 
@@ -1240,12 +1225,23 @@ document.getElementById("planTripBtn").addEventListener("click", function() {
         name: selectedDestination.name,
         country: selectedDestination.country,
         departure,
+        departureArea: localStorage.getItem("safarlyDepartureArea") || departure,
         agency,
         price,
+        amount: Number(selectedCompanyOffer.price),
+        currency: selectedCompanyOffer.currency,
         image: selectedDestination.image,
-        promoCode: deal ? deal.code : "",
-        discountPercent: deal ? deal.discountPercent : 0,
-        notes: deal ? `Booked with ${deal.discountPercent}% OFF promo (${deal.code})` : "",
+        experiences: [{
+            offerId: selectedCompanyOffer.id,
+            title: selectedCompanyOffer.title,
+            companyName: selectedCompanyOffer.companyName,
+            price: Number(selectedCompanyOffer.price),
+            currency: selectedCompanyOffer.currency
+        }],
+        notes: "Company offer price. Travel to the destination is not included.",
+        days: Math.max(1, Math.ceil(Number(selectedCompanyOffer.durationHours) / 24)),
+        travelers: 1,
+        status: "planning",
         createdAt: Date.now()
     };
 
@@ -1259,9 +1255,9 @@ document.getElementById("planTripBtn").addEventListener("click", function() {
     updateHomeBadgesAndGreeting();
 
     showRichToast({
-        eyebrow: deal ? `ADDED WITH ${deal.discountPercent}% OFF (${deal.code})` : "ADDED TO MY TRIPS",
+        eyebrow: "COMPANY OFFER ADDED",
         title: `${selectedDestination.name}, ${selectedDestination.country}`,
-        subtitle: `${price} / person · ${agency} · From ${departure}`,
+        subtitle: `${price} / person · ${agency} · Departure from ${departure}`,
         image: selectedDestination.image,
         ctaLabel: "View in My Trips",
         ctaHref: "trips.html",
@@ -1627,7 +1623,7 @@ function renderPromoDeal(idx) {
 
 (function initPromoPopup() {
     const promoModal = document.getElementById("promoDealModal");
-    if (!promoModal) return;
+    if (!promoModal || !PROMO_DEALS.length) return;
 
     renderPromoDeal(0);
 
@@ -1713,38 +1709,38 @@ function renderPromoDeal(idx) {
 const STORY_ITEMS = [
     {
         destId: 1,
-        tag: "GREECE · 25% FLASH DEAL",
+        tag: "GREECE · ISLAND ROUTE IDEA",
         title: "Santorini Sunsets",
         caption: "Whitewashed cliffside alleys, sapphire domes, and unforgettable golden hour views over the caldera.",
-        image: "images/santorini.jpg"
+        image: destinations[0].image
     },
     {
         destId: 4,
         tag: "ITALY · ROMANTIC ESCAPE",
         title: "Venice Canals",
         caption: "Drift along historic waterways lined with pastel palazzos and intimate hidden artisan workshops.",
-        image: "images/venice.jpg"
+        image: destinations[3].image
     },
     {
         destId: 5,
         tag: "UAE · CITY LUXURY",
         title: "Dubai Twilight",
         caption: "From golden dunes falconry at dusk to sparkling marina skylines under evening lights.",
-        image: "images/dubai.jpg"
+        image: destinations[4].image
     },
     {
         destId: 2,
         tag: "SWITZERLAND · NATURE",
         title: "Swiss Alps Peaks",
         caption: "Turquoise glacial lakes reflecting snow-dusted summits and scenic panoramic cableway trails.",
-        image: "images/swiss-alps.jpg"
+        image: destinations[1].image
     },
     {
         destId: 3,
-        tag: "JORDAN · 20% OFF ADVENTURE",
+        tag: "JORDAN · DESERT ROUTE IDEA",
         title: "Wadi Rum Stargazing",
         caption: "Towering rose sandstone cliffs, crimson desert trails, and serene Bedouin nights under the Milky Way.",
-        image: "images/wadi-rum.jpg"
+        image: destinations[2].image
     }
 ];
 
@@ -1779,7 +1775,7 @@ document.querySelectorAll(".story[data-story]").forEach(el => {
             showRichToast({
                 eyebrow: "SURPRISE DESTINATION",
                 title: `How about ${pick.name}?`,
-                subtitle: `Explore ${pick.country} starting from $${getDiscountedBasePrice(pick)}.`,
+                subtitle: `Browse current company offers or save ${pick.name} to your trip list.`,
                 image: pick.image,
                 type: "info",
                 duration: 3200
@@ -1825,13 +1821,6 @@ if (storyExploreBtn) {
         const trips = getTrips();
         const favCount = favorites.length;
         listEl.innerHTML = `
-            <div class="notif-item">
-                <i class="fa-solid fa-bolt"></i>
-                <div>
-                    <strong>Flash Deal Active: 25% OFF Santorini</strong>
-                    Use code <b>SAFAR25</b> — applied automatically when planning!
-                </div>
-            </div>
             <div class="notif-item">
                 <i class="fa-regular fa-calendar"></i>
                 <div>
@@ -1890,26 +1879,26 @@ if (storyExploreBtn) {
         {
             destId: 2,
             label: "FEATURED DESTINATION · SWITZERLAND",
-            rating: "4.9 · Best Jun – Sep",
+            rating: "ALPINE ROUTE IDEA",
             title: "Escape into<br>the <span class=\"featured-title-accent\">extraordinary.</span>",
             desc: "Snow-dusted peaks, emerald lakes, and unforgettable alpine trails curated for serene adventure.",
-            image: "images/swiss-alps.jpg"
+            image: destinations[1].image
         },
         {
             destId: 1,
-            label: "FLASH DEAL 25% OFF · GREECE",
-            rating: "4.9 · Save " + formatSitePrice(112) + " / person",
+            label: "ISLAND ROUTE IDEA · GREECE",
+            rating: "ISLAND ROUTE IDEA",
             title: "Golden sunsets<br>over <span class=\"featured-title-accent\">Santorini.</span>",
-            desc: "Iconic whitewashed cliffside stays, sapphire domes, and Mediterranean flavors with code SAFAR25.",
-            image: "images/santorini.jpg"
+            desc: "Whitewashed cliffside lanes, blue domes, and Mediterranean views along the caldera.",
+            image: destinations[0].image
         },
         {
             destId: 8,
             label: "LUXURY BEACH ESCAPE · MALDIVES",
-            rating: "5.0 · Best Nov – Apr",
+            rating: "BEACH ROUTE IDEA",
             title: "Drift above<br><span class=\"featured-title-accent\">turquoise</span> waters.",
             desc: "Wake up in serene overwater sanctuaries surrounded by coral reefs and endless golden horizons.",
-            image: "images/maldives.jpg"
+            image: destinations[7].image
         }
     ];
 
@@ -1934,7 +1923,7 @@ if (storyExploreBtn) {
         }, 160);
 
         if (fLabel) fLabel.textContent = slide.label;
-        if (fRating) fRating.innerHTML = `<i class="fa-solid fa-star"></i> ${slide.rating}`;
+        if (fRating) fRating.textContent = slide.rating;
         if (fTitle) fTitle.innerHTML = slide.title;
         if (fDesc) fDesc.textContent = slide.desc;
 
@@ -1988,7 +1977,7 @@ if (storyExploreBtn) {
             showRichToast({
                 eyebrow: "WEEKLY DISPATCH",
                 title: "You're Subscribed!",
-                subtitle: `${email} will receive curated escapes & flash deals.`,
+                subtitle: `${email} will receive travel inspiration and site updates.`,
                 type: "success"
             });
         });
@@ -2007,6 +1996,56 @@ if (storyExploreBtn) {
     }
 })();
 
+const useHomeLocationBtn = document.getElementById("useHomeLocationBtn");
+if (useHomeLocationBtn) {
+    useHomeLocationBtn.addEventListener("click", function() {
+        if (!navigator.geolocation) {
+            showRichToast({ title: "Location is unavailable", subtitle: "Choose your departure area from the list instead.", type: "warning" });
+            return;
+        }
+        const button = this;
+        button.disabled = true;
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Finding your area…';
+        navigator.geolocation.getCurrentPosition(async position => {
+            try {
+                const { latitude, longitude } = position.coords;
+                const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`);
+                if (!response.ok) throw new Error("Could not look up your location.");
+                const result = await response.json();
+                const address = result.address || {};
+                const city = address.city || address.town || address.village || address.municipality || address.county;
+                if (!city) throw new Error("Could not identify your city.");
+                const label = [city, address.country].filter(Boolean).join(", ");
+                const select = document.getElementById("departureLocation");
+                let option = [...select.options].find(item => item.value === label);
+                if (!option) {
+                    option = new Option(label, label);
+                    select.add(option, 0);
+                }
+                select.value = label;
+                localStorage.setItem("safarlyDepartureArea", label);
+                renderDestinations();
+                renderHomeCompanyOffers();
+                calculateTripPrice();
+                button.innerHTML = '<i class="fa-solid fa-check"></i> Location set';
+            } catch (error) {
+                showRichToast({ title: "Location lookup failed", subtitle: `${error.message} Choose your departure area manually.`, type: "warning" });
+                button.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Use my current location';
+            } finally {
+                button.disabled = false;
+            }
+        }, error => {
+            const message = error.code === error.PERMISSION_DENIED
+                ? "Location permission was declined. Choose your departure area manually."
+                : "Could not detect your location. Choose your departure area manually.";
+            showRichToast({ title: "Location unavailable", subtitle: message, type: "warning" });
+            button.disabled = false;
+            button.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Use my current location';
+        }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    });
+}
+
+loadCompanyOffers();
 
 // Restore session
 if (localStorage.getItem("travelUser")) {

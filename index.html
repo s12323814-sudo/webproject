@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Safarly | Discover the World</title>
-    <link rel="icon" type="image/svg+xml" href="images/safarly-icon.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
     <script>
         (function () {
             try {
@@ -28,9 +28,7 @@
         html.safarly-authed #loginScreen { display: none !important; }
         html.safarly-authed #mainApp { display: block !important; }
     </style>
-    <link rel="stylesheet" href="style.css?v=12">
-    <link rel="stylesheet" href="css/enhancements.css?v=23">
-    <link rel="stylesheet" href="css/rag-chat.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,500..600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -339,7 +337,7 @@
                         <span id="welcomeEyebrow">YOUR NEXT JOURNEY AWAITS</span>
                     </span>
                     <h1 id="welcomeTitle">Travel beautifully,<br>planned <span class="hero-accent">effortlessly.</span></h1>
-                    <p class="welcome-subtitle">Handpicked destinations, real-time weather, and smart budgets — designed to turn every escape into a lasting memory.</p>
+                    <p class="welcome-subtitle">Explore destinations, compare reviewed company offers, and keep every trip and memory in one simple place.</p>
                     <div class="welcome-hero-actions">
                         <button type="button" class="welcome-cta-primary" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
                             Explore Destinations <i class="fa-solid fa-arrow-right"></i>
@@ -365,29 +363,29 @@
                 <div class="welcome-hero-mosaic" aria-label="Curated destinations gallery">
                     <div class="hero-mosaic-col">
                         <button type="button" class="hero-tile tile-tall tile-arch-top" onclick="showDetails(1)" aria-label="Explore Santorini, Greece">
-                            <img src="images/santorini.jpg" alt="Santorini sunlit whitewashed steps">
+                            <img src="assets/coast.svg" alt="Coastal illustration for Santorini">
                             <span class="hero-tile-pill"><i class="fa-solid fa-location-dot"></i> Santorini</span>
                         </button>
                         <button type="button" class="hero-tile tile-short" onclick="showDetails(7)" aria-label="Explore Petra, Jordan">
-                            <img src="images/petra.jpg" alt="Petra rose-red Treasury canyon">
+                            <img src="assets/desert.svg" alt="Desert illustration for Petra">
                             <span class="hero-tile-pill"><i class="fa-solid fa-location-dot"></i> Petra</span>
                         </button>
                     </div>
 
                     <div class="hero-mosaic-col">
                         <button type="button" class="hero-tile tile-short" onclick="showDetails(2)" aria-label="Explore Swiss Alps, Switzerland">
-                            <img src="images/swiss-alps.jpg" alt="Swiss Alps alpine lake and peaks">
+                            <img src="assets/mountains.svg" alt="Mountain illustration for the Swiss Alps">
                             <span class="hero-tile-pill"><i class="fa-solid fa-location-dot"></i> Swiss Alps</span>
                         </button>
                         <button type="button" class="hero-tile tile-tall tile-arch-bottom" onclick="showDetails(8)" aria-label="Explore Maldives">
-                            <img src="images/maldives.jpg" alt="Maldives turquoise lagoon overwater villas">
+                            <img src="assets/coast.svg" alt="Coastal illustration for the Maldives">
                             <span class="hero-tile-pill"><i class="fa-solid fa-location-dot"></i> Maldives</span>
                         </button>
                     </div>
 
                     <div class="hero-mosaic-emblem" aria-hidden="true">
                         <i class="fa-solid fa-star"></i>
-                        <strong>4.9</strong>
+                        <strong>12</strong>
                         <span>12 Escapes</span>
                     </div>
                 </div>
@@ -408,23 +406,23 @@
                         <span>Surprise Me</span>
                     </div>
                     <div class="story" data-story="0" role="button" tabindex="0">
-                        <div class="story-ring"><img src="images/santorini.jpg" alt="Greece"></div>
+                        <div class="story-ring"><img src="assets/coast.svg" alt="Greece"></div>
                         <span>Greece</span>
                     </div>
                     <div class="story" data-story="1" role="button" tabindex="0">
-                        <div class="story-ring"><img src="images/venice.jpg" alt="Italy"></div>
+                        <div class="story-ring"><img src="assets/city.svg" alt="Italy"></div>
                         <span>Italy</span>
                     </div>
                     <div class="story" data-story="2" role="button" tabindex="0">
-                        <div class="story-ring"><img src="images/dubai.jpg" alt="Dubai"></div>
+                        <div class="story-ring"><img src="assets/city.svg" alt="Dubai"></div>
                         <span>Dubai</span>
                     </div>
                     <div class="story" data-story="3" role="button" tabindex="0">
-                        <div class="story-ring"><img src="images/story-nature.jpg" alt="Nature"></div>
+                        <div class="story-ring"><img src="assets/mountains.svg" alt="Nature"></div>
                         <span>Nature</span>
                     </div>
                     <div class="story" data-story="4" role="button" tabindex="0">
-                        <div class="story-ring"><img src="images/story-adventure.jpg" alt="Adventure"></div>
+                        <div class="story-ring"><img src="assets/desert.svg" alt="Adventure"></div>
                         <span>Adventure</span>
                     </div>
                 </div>
@@ -432,11 +430,11 @@
 
             <!-- INTERACTIVE FEATURED SPOTLIGHT BANNER -->
             <section class="featured-banner featured-slider" id="featuredSlider">
-                <img id="featuredHeroImg" src="images/swiss-alps.jpg" alt="Featured destination">
+                <img id="featuredHeroImg" src="assets/mountains.svg" alt="Mountain illustration for the featured destination">
                 <div class="banner-overlay featured-slider-overlay">
                     <div class="featured-meta-row">
                         <span class="banner-label" id="featuredHeroLabel">FEATURED DESTINATION · SWITZERLAND</span>
-                        <span class="featured-rating-pill" id="featuredHeroRating"><i class="fa-solid fa-star"></i> 4.9 · Best Jun – Sep</span>
+                        <span class="featured-rating-pill" id="featuredHeroRating">LOCAL ROUTE IDEA</span>
                     </div>
                     <h2 id="featuredHeroTitle">Escape into<br>the <span class="featured-title-accent">extraordinary.</span></h2>
                     <p id="featuredHeroDesc">Snow-dusted peaks, emerald lakes, and unforgettable alpine trails curated for serene adventure.</p>
@@ -472,17 +470,17 @@
                 <div class="section-heading destination-heading">
                     <div>
                         <p class="eyebrow">FIND YOUR NEXT ESCAPE</p>
-                        <h2>Popular destinations</h2>
+                        <h2>Explore destinations</h2>
                     </div>
                     <span class="destination-count" id="resultCount">12 DESTINATIONS</span>
                 </div>
 
                 <div class="filters">
                     <button class="filter-btn active" data-sort="popular">
-                        <i class="fa-solid fa-fire"></i> Most visited
+                        <i class="fa-solid fa-building"></i> Most company offers
                     </button>
                     <button class="filter-btn" data-sort="cost">
-                        <i class="fa-solid fa-arrow-down-short-wide"></i> Lowest price
+                        <i class="fa-solid fa-arrow-down-a-z"></i> A–Z
                     </button>
                     <button class="filter-btn" data-sort="favorites">
                         <i class="fa-regular fa-heart"></i> Favorites
@@ -498,61 +496,15 @@
                 <div class="section-heading home-exp-head">
                     <div>
                         <p class="eyebrow">BEYOND SIGHTSEEING</p>
-                        <h2>Unforgettable local experiences</h2>
+                        <h2>Offers from travel companies</h2>
                     </div>
                     <a href="experiences.html" class="view-all-link">
-                        Explore all 10 experiences <i class="fa-solid fa-arrow-right"></i>
+                        Browse company offers <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
 
-                <div class="home-exp-grid">
-                    <a href="experiences.html" class="home-exp-card">
-                        <div class="home-exp-media">
-                            <img src="images/exp-petra-night.jpg" alt="Petra by Candlelight">
-                            <span class="home-exp-cat">Culture &amp; Heritage</span>
-                            <span class="home-exp-rating"><i class="fa-solid fa-star"></i> 4.9</span>
-                        </div>
-                        <div class="home-exp-body">
-                            <small><i class="fa-solid fa-location-dot"></i> Petra, Jordan · 3 hours</small>
-                            <h3>Petra by Candlelight &amp; Siq Walk</h3>
-                            <div class="home-exp-foot">
-                                <strong><span data-usd-price="65">₪241</span> <span>/ person</span></strong>
-                                <span class="home-exp-go">Explore →</span>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="experiences.html" class="home-exp-card">
-                        <div class="home-exp-media">
-                            <img src="images/exp-cooking-santorini.jpg" alt="Santorini Caldera Cooking Class">
-                            <span class="home-exp-cat">Food &amp; Culinary</span>
-                            <span class="home-exp-rating"><i class="fa-solid fa-star"></i> 5.0</span>
-                        </div>
-                        <div class="home-exp-body">
-                            <small><i class="fa-solid fa-location-dot"></i> Santorini, Greece · 4.5 hours</small>
-                            <h3>Caldera Cooking &amp; Olive Oil Tasting</h3>
-                            <div class="home-exp-foot">
-                                <strong><span data-usd-price="125">₪463</span> <span>/ person</span></strong>
-                                <span class="home-exp-go">Explore →</span>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="experiences.html" class="home-exp-card">
-                        <div class="home-exp-media">
-                            <img src="images/exp-dubai-safari.jpg" alt="Dubai Golden Dunes Safari">
-                            <span class="home-exp-cat">City &amp; Luxury</span>
-                            <span class="home-exp-rating"><i class="fa-solid fa-star"></i> 4.8</span>
-                        </div>
-                        <div class="home-exp-body">
-                            <small><i class="fa-solid fa-location-dot"></i> Dubai, UAE · 6 hours</small>
-                            <h3>Golden Dunes Safari &amp; Marina Cruise</h3>
-                            <div class="home-exp-foot">
-                                <strong><span data-usd-price="145">₪537</span> <span>/ person</span></strong>
-                                <span class="home-exp-go">Explore →</span>
-                            </div>
-                        </div>
-                    </a>
+                <div class="home-exp-grid" id="homeCompanyOffers">
+                    <p class="muted">Loading current offers from travel companies…</p>
                 </div>
             </section>
 
@@ -594,62 +546,6 @@
 </div>
 
 <!-- COMPACT SPECIAL OFFER POPUP MODAL -->
-<div class="modal-overlay" id="promoDealModal" aria-label="Special trip discount offer">
-    <div class="modal-box promo-popup-box">
-        <button class="close-modal promo-close-x" id="closePromoModalBtn" type="button" aria-label="Close offer">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <div class="promo-popup-media">
-            <img id="promoImage" src="images/santorini.jpg" alt="Special travel deal">
-            <div class="promo-popup-media-overlay">
-                <span class="promo-badge" id="promoBadge">
-                    <i class="fa-solid fa-bolt"></i> FLASH DEAL · 25% OFF
-                </span>
-                <span class="promo-ribbon-mini" id="promoRibbonPct">-25%</span>
-            </div>
-        </div>
-
-        <div class="promo-popup-body">
-            <span class="promo-save-pill" id="promoSavePill">Save $112 / person</span>
-            <h2 id="promoHeading">Golden Sunset Escape to <span>Santorini</span></h2>
-            <p class="promo-desc" id="promoDesc">
-                Limited seasonal discount on our most-loved island getaway.
-            </p>
-
-            <div class="promo-price-timer-row">
-                <div class="promo-pricing">
-                    <span class="promo-old-price" id="promoOldPrice">$450</span>
-                    <strong class="promo-new-price" id="promoNewPrice">$338</strong>
-                    <span class="promo-per-person">/ person</span>
-                </div>
-
-                <div class="promo-countdown" aria-label="Offer ends in">
-                    <div class="cd-box"><strong id="cdDays">02</strong><small>D</small></div>
-                    <div class="cd-box"><strong id="cdHours">14</strong><small>H</small></div>
-                    <div class="cd-box"><strong id="cdMins">38</strong><small>M</small></div>
-                    <div class="cd-box"><strong id="cdSecs">52</strong><small>S</small></div>
-                </div>
-            </div>
-
-            <div class="promo-actions-row">
-                <button type="button" class="promo-claim-btn" id="promoClaimBtn">
-                    Claim Offer <i class="fa-solid fa-arrow-right"></i>
-                </button>
-                <button type="button" class="promo-code-btn" id="promoCodeBtn">
-                    <i class="fa-regular fa-copy"></i> <strong id="promoCodeText">SAFAR25</strong>
-                </button>
-            </div>
-
-            <div class="promo-switcher" id="promoSwitcher">
-                <button type="button" class="promo-dot-btn active" data-deal-idx="0">Santorini -25%</button>
-                <button type="button" class="promo-dot-btn" data-deal-idx="1">Wadi Rum -20%</button>
-                <button type="button" class="promo-dot-btn" data-deal-idx="2">Bali -15%</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- INTERACTIVE STORY VIEWER MODAL -->
 <div class="modal-overlay" id="storyModal">
     <div class="modal-box story-viewer-box">
@@ -706,7 +602,7 @@
 
             <div class="details-stats">
                 <div>
-                    <i class="fa-solid fa-eye"></i>
+                    <i class="fa-solid fa-building"></i>
                     <span id="detailVisits"></span>
                 </div>
                 <div>
@@ -734,7 +630,7 @@
 
                 <div class="booking-fields-grid">
                     <div class="booking-field">
-                        <label for="departureLocation"><i class="fa-solid fa-plane-departure"></i> Where are you travelling from?</label>
+                        <label for="departureLocation"><i class="fa-solid fa-plane-departure"></i> Your departure area</label>
                         <div class="booking-select-wrap">
                             <i class="fa-solid fa-location-dot booking-select-icon"></i>
                             <select id="departureLocation">
@@ -744,6 +640,7 @@
                                 <option value="Amman">Amman, Jordan</option>
                             </select>
                         </div>
+                        <button class="use-location-btn" type="button" id="useHomeLocationBtn"><i class="fa-solid fa-location-crosshairs"></i> Use my current location</button>
                     </div>
 
                     <div class="booking-field">
@@ -757,7 +654,7 @@
 
                 <div class="estimated-price">
                     <div class="est-price-top">
-                        <span class="est-label"><i class="fa-solid fa-calculator"></i> Estimated trip cost / person</span>
+                        <span class="est-label"><i class="fa-solid fa-building"></i> Company offer price / person</span>
                         <span class="est-badge"><i class="fa-solid fa-bolt"></i> Instant Estimate</span>
                     </div>
                     <strong id="estimatedPrice">₪0</strong>
@@ -889,10 +786,6 @@
     </div>
 </div>
 
-<script src="js/safarly-utils.js?v=22"></script>
 <script src="script.js?v=13"></script>
-<script src="js/account-menu.js?v=11"></script>
-<script src="js/rag-knowledge.js?v=11"></script>
-<script src="js/rag-chat.js?v=11"></script>
 </body>
 </html>

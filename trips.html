@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Safarly | My Trips &amp; Budget Planner</title>
-    <link rel="icon" type="image/svg+xml" href="images/safarly-icon.svg">
-    <link rel="stylesheet" href="style.css?v=12">
-    <link rel="stylesheet" href="css/enhancements.css?v=22">
-    <link rel="stylesheet" href="css/trips.css?v=19">
-    <link rel="stylesheet" href="css/rag-chat.css?v=12">
+    <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
+    <link rel="stylesheet" href="style.css?v=13">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +88,7 @@
                 <div class="hero-title-wrap">
                     <p class="eyebrow">JOURNEY PLANNER</p>
                     <h1>My Trips<span>.</span></h1>
-                    <p class="muted">Organize your itineraries, view routes on the map, and track your spending effortlessly.</p>
+                    <p class="muted">Keep your plans in one place. Preview destination stops, switch map layers, then open the route in Google Maps.</p>
                 </div>
                 <div class="header-cta-group">
                     <button class="secondary-action-btn subtle-btn" id="printTripsBtn" type="button" title="Print or save as PDF">
@@ -375,6 +372,10 @@
         </div>
         <div id="routeMapWeatherCard" class="live-weather-card" hidden></div>
         <div class="route-map-shell"><div id="interactiveRouteMap" aria-label="Interactive route map"></div></div>
+        <div class="route-map-layer-controls" role="group" aria-label="Map style">
+            <button type="button" data-map-layer="streets" aria-pressed="true">Street map</button>
+            <button type="button" data-map-layer="satellite" aria-pressed="false">Satellite</button>
+        </div>
         <div class="route-map-legend"><span><i class="fa-solid fa-plane"></i> Flight</span><span><i class="fa-solid fa-car-side"></i> Road / Transfer</span><span><i class="fa-solid fa-location-dot"></i> Stop</span></div>
         <div class="route-steps" id="routeSteps"></div>
         <div class="route-map-alert" id="routeMapAlert" hidden></div>
@@ -413,14 +414,15 @@
                     </div>
 
                     <div class="form-field">
-                        <label for="tripDeparture">Departure From</label>
+                        <label for="tripDeparture">Your departure area</label>
                         <select id="tripDeparture">
-                            <option value="Nablus">Nablus, Palestine (+$35 / person)</option>
-                            <option value="Ramallah">Ramallah, Palestine (+$30 / person)</option>
-                            <option value="Jerusalem">Jerusalem, Palestine (+$20 / person)</option>
-                            <option value="Amman">Amman, Jordan (+$15 / person)</option>
-                            <option value="Self-Arranged">Self-Arranged (+$0)</option>
+                            <option value="Nablus">Nablus, Palestine</option>
+                            <option value="Ramallah">Ramallah, Palestine</option>
+                            <option value="Jerusalem">Jerusalem, Palestine</option>
+                            <option value="Amman">Amman, Jordan</option>
+                            <option value="Self-Arranged">Self-arranged</option>
                         </select>
+                        <button class="use-location-btn" type="button" id="useMyLocationBtn"><i class="fa-solid fa-location-crosshairs"></i> Use my current location</button>
                     </div>
 
                     <div class="form-field">
@@ -464,7 +466,7 @@
                     <div class="reference-head">
                         <div>
                             <span class="reference-eyebrow"><i class="fa-solid fa-shield-heart"></i> TRANSPARENT SELF-BOOK ESTIMATE</span>
-                            <h3 id="referenceRouteTitle">Choose a destination to see a realistic route</h3>
+                            <h3 id="referenceRouteTitle">Company prices appear with their original currency</h3>
                         </div>
                         <span class="reference-airport" id="referenceAirport">—</span>
                     </div>
@@ -665,7 +667,7 @@
 
             <!-- TRIP SUMMARY BAR -->
             <div class="pay-trip-summary">
-                <img id="payTripImg" src="images/santorini.jpg" alt="">
+                <img id="payTripImg" src="assets/coast.svg" alt="">
                 <div class="pay-trip-info">
                     <strong id="payTripName">Santorini, Greece</strong>
                     <small id="payTripMeta">2 travelers · 5 days · Blue Sky Travel</small>
@@ -842,7 +844,7 @@
 
         <div class="modal-content">
             <div class="review-modal-head">
-                <img id="reviewTripImg" src="images/santorini.jpg" alt="">
+                <img id="reviewTripImg" src="assets/coast.svg" alt="">
                 <div>
                     <p class="eyebrow">TRIP COMPLETED · YOUR FEEDBACK</p>
                     <h2 id="reviewModalTitle">Rate Your Trip</h2>
@@ -989,11 +991,6 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="js/safarly-utils.js?v=22"></script>
-<script src="js/data.js?v=13"></script>
-<script src="js/account-menu.js?v=11"></script>
-<script src="js/trips.js?v=18"></script>
-<script src="js/rag-knowledge.js?v=11"></script>
-<script src="js/rag-chat.js?v=11"></script>
+<script src="trips-app.js?v=1"></script>
 </body>
 </html>

@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Safarly | Curated Experiences</title>
-    <link rel="icon" type="image/svg+xml" href="images/safarly-icon.svg">
-    <link rel="stylesheet" href="style.css?v=11">
-    <link rel="stylesheet" href="css/enhancements.css?v=22">
-    <link rel="stylesheet" href="css/experiences.css?v=11">
-    <link rel="stylesheet" href="css/rag-chat.css?v=11">
+    <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
+    <link rel="stylesheet" href="style.css?v=13">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,500..600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -87,85 +84,71 @@
 
             <!-- HERO BANNER -->
             <section class="exp-hero-banner">
-                <img src="images/hero-experiences.jpg" alt="Curated travel experiences">
+                <img src="assets/mountains.svg" alt="Illustrated mountain landscape">
                 <div class="exp-hero-overlay">
-                    <span class="banner-label">PLAN &amp; EXPERIENCE · CURATED BY CATEGORY</span>
-                    <h1>Moments that define<br>your journey<span>.</span></h1>
-                    <p>Handpicked local activities you can save or add straight to your trips.</p>
+                    <span class="banner-label">LOCAL EXPERIENCES · SHARED BY TRAVEL COMPANIES</span>
+                    <h1>Find a trip worth<br>remembering<span>.</span></h1>
+                    <p>Compare clear offers from reviewed companies, then save the moments you make.</p>
                     <div class="exp-hero-stats">
                         <div>
-                            <strong id="heroTotalExp">10</strong>
+                            <strong id="heroTotalExp">0</strong>
                             <span>Experiences</span>
                         </div>
                         <div>
-                            <strong>05</strong>
-                            <span>Categories</span>
+                            <strong id="heroCompanyCount">0</strong>
+                            <span>Companies</span>
                         </div>
                         <div>
-                            <strong id="heroSavedExp">00</strong>
-                            <span>Saved by You</span>
+                            <strong id="heroSavedExp">0</strong>
+                            <span>Your memories</span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- CATEGORY OVERVIEW CARDS -->
             <section class="category-strip-section">
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">BROWSE BY INTEREST</p>
-                        <h2>Explore by Category</h2>
+                        <p class="eyebrow">NO MADE-UP RATINGS OR PRICES</p>
+                        <h2>Offers from travel companies</h2>
+                        <p class="muted">Prices and booking links come directly from each company. Ratings are only shown when a source is available.</p>
                     </div>
-                    <span class="destination-count" id="expResultCount">10 EXPERIENCES</span>
+                    <div class="experience-heading-actions">
+                        <span class="destination-count" id="expResultCount">0 OFFERS</span>
+                        <button type="button" class="company-submit-open" id="openCompanyOfferBtn"><i class="fa-solid fa-building"></i> Add a company offer</button>
+                    </div>
+                </div>
+                <div class="offer-area-control">
+                    <label for="offerAreaFilter"><i class="fa-solid fa-location-dot"></i> Your departure area</label>
+                    <input type="text" id="offerAreaFilter" placeholder="Choose your city or area">
+                    <button class="use-location-btn" type="button" id="useOffersLocationBtn"><i class="fa-solid fa-location-crosshairs"></i> Use my location</button>
+                    <button class="secondary-action-btn" type="button" id="saveOfferAreaBtn">Apply area</button>
+                    <small id="offerAreaMessage" role="status">Prices are shown in the currency and departure area provided by each company.</small>
                 </div>
 
-                <div class="category-cards" id="categoryCards"></div>
-
-                <!-- TOOLBAR -->
                 <div class="exp-toolbar">
                     <div class="filters" id="expFilterButtons">
                         <button class="filter-btn active" data-category="all" type="button">
-                            <i class="fa-solid fa-border-all"></i> All
-                        </button>
-                        <button class="filter-btn" data-category="Adventure" type="button">
-                            <i class="fa-solid fa-mountain"></i> Adventure
-                        </button>
-                        <button class="filter-btn" data-category="Culture & Heritage" type="button">
-                            <i class="fa-solid fa-landmark"></i> Culture &amp; Heritage
-                        </button>
-                        <button class="filter-btn" data-category="Food & Culinary" type="button">
-                            <i class="fa-solid fa-utensils"></i> Food &amp; Culinary
-                        </button>
-                        <button class="filter-btn" data-category="Relaxation & Wellness" type="button">
-                            <i class="fa-solid fa-spa"></i> Wellness
-                        </button>
-                        <button class="filter-btn" data-category="City & Luxury" type="button">
-                            <i class="fa-solid fa-gem"></i> City &amp; Luxury
-                        </button>
-                        <button class="filter-btn" data-category="saved" type="button">
-                            <i class="fa-regular fa-heart"></i> Saved
+                            All offers
                         </button>
                     </div>
 
                     <div class="sort-control">
                         <label for="expSort">Sort by</label>
                         <select id="expSort">
-                            <option value="rating">Top Rated</option>
-                            <option value="price-asc">Lowest Price</option>
-                            <option value="price-desc">Highest Price</option>
-                            <option value="duration">Shortest Duration</option>
+                            <option value="company">Company name</option>
+                            <option value="duration">Shortest Experience</option>
                         </select>
                     </div>
                 </div>
 
-                <!-- EXPERIENCES GRID -->
                 <div class="experiences-grid" id="experiencesGrid"></div>
 
                 <div class="exp-empty" id="expEmptyState" hidden>
                     <i class="fa-regular fa-compass"></i>
-                    <h3>No experiences match this filter</h3>
-                    <p class="muted">Try another category or clear your search query to browse all curated activities.</p>
-                    <button class="reset-filter-btn" id="resetExpFilterBtn" type="button">Show All Experiences</button>
+                    <h3 id="expEmptyTitle">No approved offers yet</h3>
+                    <p class="muted" id="expEmptyDescription">Company offers will appear here after their details and booking links are reviewed.</p>
+                    <button class="reset-filter-btn" id="resetExpFilterBtn" type="button">Show all offers</button>
                 </div>
             </section>
 
@@ -174,7 +157,7 @@
                     <div>
                         <p class="eyebrow">FROM THE SAFARLY COMMUNITY</p>
                         <h2 id="communityMemoriesTitle">Real moments, shared by travelers.</h2>
-                        <p class="muted">Photos and notes are published from each traveler’s own account, so you can discover places through real memories.</p>
+                        <p class="muted">Browse travelers’ own photos and stories. Link your memory to an approved experience when you share it.</p>
                     </div>
                     <button type="button" class="community-share-btn" id="openCommunityPostBtn">
                         <i class="fa-solid fa-camera"></i> Share a memory
@@ -241,6 +224,10 @@
                 </div>
                 <label for="communityMemoryLocation">Place</label>
                 <input type="text" id="communityMemoryLocation" placeholder="e.g. Wadi Rum, Jordan" maxlength="80" required>
+                <label for="communityMemoryExperience">Experience <span class="muted">(optional)</span></label>
+                <select id="communityMemoryExperience">
+                    <option value="">Share without linking an offer</option>
+                </select>
                 <label for="communityMemoryCaption">Your memory</label>
                 <textarea id="communityMemoryCaption" rows="4" placeholder="What made this moment special?" maxlength="360" required></textarea>
                 <button class="primary-action-btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Publish to community</button>
@@ -248,6 +235,40 @@
         </div>
     </div>
 </div>
+
+<!-- COMPANY OFFER SUBMISSION -->
+<div class="modal-overlay" id="companyOfferModal">
+    <div class="modal-box company-offer-modal">
+        <button class="close-modal" id="closeCompanyOfferBtn" type="button" aria-label="Close offer form"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-content">
+            <p class="eyebrow">FOR TRAVEL COMPANIES</p>
+            <h2>Share a real offer</h2>
+            <p class="muted">Add your company's details, local price and booking link. Offers stay private until Safarly reviews the source links.</p>
+            <form id="companyOfferForm" class="community-post-form">
+                <label for="offerCompanyName">Company name</label>
+                <input id="offerCompanyName" name="companyName" maxlength="100" required>
+                <label for="offerCompanyWebsite">Company website (HTTPS)</label>
+                <input id="offerCompanyWebsite" name="companyWebsite" type="url" placeholder="https://example.com" required>
+                <label for="offerTitle">Offer name</label>
+                <input id="offerTitle" name="title" maxlength="120" required>
+                <div class="company-offer-fields">
+                    <div><label for="offerDestination">Destination</label><input id="offerDestination" name="destination" maxlength="100" required></div>
+                    <div><label for="offerCountry">Country</label><input id="offerCountry" name="country" maxlength="80" required></div>
+                    <div><label for="offerDepartureArea">Departure area (where this price applies)</label><input id="offerDepartureArea" name="departureArea" maxlength="100" placeholder="e.g. Ramallah, Palestine" required></div>
+                    <div><label for="offerCategory">Category</label><input id="offerCategory" name="category" maxlength="60" placeholder="Adventure, culture, food..." required></div>
+                    <div><label for="offerDuration">Duration (hours)</label><input id="offerDuration" name="durationHours" type="number" min="0.5" max="168" step="0.5" required></div>
+                    <div><label for="offerPrice">Price per person</label><input id="offerPrice" name="price" type="number" min="0.01" step="0.01" required></div>
+                    <div><label for="offerCurrency">Currency (ISO code)</label><input id="offerCurrency" name="currency" maxlength="3" placeholder="JOD" required></div>
+                </div>
+                <label for="offerDescription">What is included?</label>
+                <textarea id="offerDescription" name="description" rows="3" maxlength="1000" required></textarea>
+                <label for="offerBookingUrl">Booking or source link (HTTPS)</label>
+                <input id="offerBookingUrl" name="offerUrl" type="url" placeholder="https://example.com/offer" required>
+                <button class="primary-action-btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit for review</button>
+            </form>
+        </div>
+    </div>
+ </div>
 
 <!-- EXPERIENCE DETAILS & ADD TO TRIP MODAL -->
 <div class="modal-overlay" id="experienceModal">
@@ -274,6 +295,7 @@
             </div>
 
             <div class="exp-modal-meta" id="modalExpMeta"></div>
+            <a class="exp-company-link" id="modalExpCompanyLink" target="_blank" rel="noopener noreferrer" hidden>Visit company website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
 
             <div id="expModalWeatherCard" class="live-weather-card" hidden></div>
 
@@ -311,11 +333,6 @@
     </div>
 </div>
 
-<script src="js/safarly-utils.js?v=22"></script>
-<script src="js/data.js?v=11"></script>
-<script src="js/account-menu.js?v=11"></script>
-<script src="js/experiences.js?v=11"></script>
-<script src="js/rag-knowledge.js?v=11"></script>
-<script src="js/rag-chat.js?v=11"></script>
+<script src="experiences-app.js?v=1"></script>
 </body>
 </html>
