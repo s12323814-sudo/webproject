@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safarly | Discover the World</title>
+    <link rel="icon" type="image/svg+xml" href="images/safarly-icon.svg">
+    <script>
+        (function () {
+            try {
+                var email = localStorage.getItem("travelUser");
+                if (email) {
+                    var users = JSON.parse(localStorage.getItem("travelUsers") || "[]");
+                    var normalized = email === "demo@travelvibe.app" ? "demo@safarly.app" : email;
+                    var exists = Array.isArray(users) && users.some(function (u) {
+                        return u && (u.email === email || u.email === normalized);
+                    });
+                    if (exists) {
+                        document.documentElement.classList.add("safarly-authed");
+                    }
+                }
+            } catch (err) {
+                // ignore storage errors
+            }
+        })();
+    </script>
+    <style>
+        html.safarly-authed #loginScreen { display: none !important; }
+        html.safarly-authed #mainApp { display: block !important; }
+    </style>
+    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="css/enhancements.css?v=23">
+    <link rel="stylesheet" href="css/rag-chat.css?v=12">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,500..600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- AUTHENTICATION SCREEN (FULL-SCREEN GLASSMORPHIC) -->
+<section class="login-screen" id="loginScreen">
+
+    <div class="login-bg-layer active" id="loginBgLayerA"></div>
+    <div class="login-bg-layer" id="loginBgLayerB"></div>
+    <div class="login-bg-overlay"></div>
+
+    <div class="login-image">
+        <div class="image-overlay">
+            <div class="auth-top-bar">
+                <span class="brand">
+                    <span class="brand-emblem" aria-hidden="true"><svg class="brand-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.55"/><path d="M16 5.5L18.9 13.1L26.5 16L18.9 18.9L16 26.5L13.1 18.9L5.5 16L13.1 13.1L16 5.5Z" fill="currentColor"/><circle cx="16" cy="16" r="2.3" fill="#17342b"/></svg></span>
+                    <span class="brand-wordmark">Safar<span class="brand-accent">ly</span></span>
+                </span>
+            </div>
+
+            <div class="login-quote">
+                <p>YOUR NEXT ADVENTURE STARTS HERE</p>
+                <h1>Collect moments,<br>not things<span>.</span></h1>
+                <span>Discover extraordinary places, plan your budget effortlessly, and keep every travel memory in one serene space.</span>
+            </div>
+
+            <div class="auth-bottom-bar">
+                <span class="image-credit">EXPLORE THE WORLD · LIVE THE MOMENT</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-form-area">
+        <div class="login-box">
+
+            <span class="mobile-brand">
+                <span class="brand-emblem" aria-hidden="true"><svg class="brand-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.55"/><path d="M16 5.5L18.9 13.1L26.5 16L18.9 18.9L16 26.5L13.1 18.9L5.5 16L13.1 13.1L16 5.5Z" fill="currentColor"/><circle cx="16" cy="16" r="2.3" fill="#17342b"/></svg></span>
+                <span class="brand-wordmark">Safar<span class="brand-accent">ly</span></span>
+            </span>
+
+            <div class="auth-mode-tabs" id="authModeTabs" role="tablist">
+                <button type="button" class="auth-tab-btn active" data-auth-tab="login" onclick="showAuthForm('login')">Sign In</button>
+                <button type="button" class="auth-tab-btn" data-auth-tab="signup" onclick="showAuthForm('signup')">Create Account</button>
+            </div>
+
+            <p class="eyebrow">WELCOME TO SAFARLY</p>
+            <h2 id="authTitle">Welcome back.</h2>
+            <p class="muted" id="authSubtitle">
+                Sign in to continue your journey.
+            </p>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <label for="loginEmail">Email address</label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="loginEmail"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <label for="loginPassword">Password</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPassword"
+                           placeholder="Enter your password" required>
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="loginPassword" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="auth-options">
+                    <label class="remember-option">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+                    <button type="button" class="text-btn"
+                            onclick="showAuthForm('forgot')">
+                        Forgot password?
+                    </button>
+                </div>
+
+                <button class="login-btn" type="submit">
+                    Sign In <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <div class="auth-divider"><span>or</span></div>
+
+                <button type="button" class="demo-access-btn" id="demoLoginBtn">
+                    <i class="fa-solid fa-compass"></i> Quick Demo Access
+                </button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button type="button" class="text-btn"
+                            onclick="showAuthForm('signup')">
+                        Create account
+                    </button>
+                </p>
+
+            </form>
+
+            <!-- SIGN UP FORM -->
+            <form id="signupForm" hidden>
+
+                <label for="signupName">Full name</label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="signupName"
+                           placeholder="Your full name" required>
+                </div>
+
+                <label for="signupEmail">Email address</label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="signupEmail"
+                           placeholder="Your email" required>
+                </div>
+
+                <label for="signupPassword">Create password</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="signupPassword"
+                           placeholder="At least 6 characters"
+                           minlength="6" required>
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="signupPassword" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="pw-strength" id="pwStrengthWrap" hidden>
+                    <div class="pw-strength-track">
+                        <div class="pw-strength-fill" id="pwStrengthFill"></div>
+                    </div>
+                    <small id="pwStrengthLabel">Weak</small>
+                </div>
+
+                <label for="confirmPassword">Confirm password</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Repeat your password" required>
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="confirmPassword" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <button class="login-btn" type="submit">
+                    Create Account <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button type="button" class="text-btn"
+                            onclick="showAuthForm('login')">
+                        Sign In
+                    </button>
+                </p>
+
+            </form>
+
+            <!-- FORGOT PASSWORD FORM -->
+            <form id="forgotForm" hidden>
+
+                <div class="forgot-icon">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+
+                <h3 class="form-heading">Forgot your password?</h3>
+                <p class="muted">
+                    Enter your registered email to reset your password.
+                </p>
+
+                <label for="forgotEmail">Email address</label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="forgotEmail"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <label for="newPassword">New password</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="newPassword"
+                           placeholder="Enter a new password"
+                           minlength="6" required>
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="newPassword" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <button class="login-btn" type="submit">
+                    Reset Password <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p class="auth-switch">
+                    <button type="button" class="text-btn"
+                            onclick="showAuthForm('login')">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back to Sign In
+                    </button>
+                </p>
+
+            </form>
+
+            <p class="login-note">
+                A world of beautiful destinations awaits you.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- MAIN APPLICATION -->
+<div class="app" id="mainApp">
+
+    <header class="topbar">
+        <a href="#" class="brand dark-brand">
+            <span class="brand-emblem" aria-hidden="true"><svg class="brand-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.55"/><path d="M16 5.5L18.9 13.1L26.5 16L18.9 18.9L16 26.5L13.1 18.9L5.5 16L13.1 13.1L16 5.5Z" fill="currentColor"/><circle cx="16" cy="16" r="2.3" fill="#17342b"/></svg></span>
+            <span class="brand-wordmark">Safar<span class="brand-accent">ly</span></span>
+        </a>
+
+        <div class="top-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="searchInput" placeholder="Search destinations, countries...">
+        </div>
+
+
+        <div class="top-actions">
+
+            <button class="icon-btn theme-toggle" id="themeToggle"
+                    aria-label="Change theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <div class="notif-wrapper">
+                <button class="icon-btn" id="notificationsBtn" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-dot" id="notifDot"></span>
+                </button>
+                <div class="notif-popover" id="notifPopover" hidden>
+                    <h4>
+                        <span>Notifications</span>
+                        <small class="eyebrow" style="margin:0;">LIVE</small>
+                    </h4>
+                    <div id="notifList"></div>
+                </div>
+            </div>
+
+            <button class="profile-avatar" id="profileAvatar">
+                T
+            </button>
+
+            <button class="logout-btn" id="logoutBtn">Log out</button>
+
+        </div>
+
+    </header>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <p class="side-title">MENU</p>
+            <a href="#" class="side-link active" data-section="home">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a href="experiences.html" class="side-link">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Experiences
+            </a>
+            <a href="favorites.html" class="side-link">
+                <i class="fa-regular fa-heart"></i> Favorites
+                <span class="nav-badge" id="homeFavBadge" hidden>0</span>
+            </a>
+            <a href="trips.html" class="side-link">
+                <i class="fa-regular fa-calendar"></i> My Trips
+                <span class="nav-badge" id="homeTripsBadge" hidden>0</span>
+            </a>
+            <a href="about.html" class="side-link">
+                <i class="fa-regular fa-circle-question"></i> About
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="travel-tip">
+                    <i class="fa-solid fa-suitcase-rolling"></i>
+                    <h3>Ready for a trip?</h3>
+                    <p>Your next unforgettable journey is just one click away.</p>
+                </div>
+                <a href="#" class="side-link" id="profileLink">
+                    <i class="fa-regular fa-user"></i> My Profile
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <section class="welcome welcome-hero">
+                <div class="welcome-hero-copy">
+                    <span class="welcome-eyebrow-pill">
+                        <i class="fa-solid fa-compass"></i>
+                        <span id="welcomeEyebrow">YOUR NEXT JOURNEY AWAITS</span>
+                    </span>
+                    <h1 id="welcomeTitle">Travel beautifully,<br>planned <span class="hero-accent">effortlessly.</span></h1>
+                    <p class="welcome-subtitle">Handpicked destinations, real-time weather, and smart budgets — designed to turn every escape into a lasting memory.</p>
+                    <div class="welcome-hero-actions">
+                        <button type="button" class="welcome-cta-primary" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
+                            Explore Destinations <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="trips.html" class="welcome-cta-secondary">
+                            <i class="fa-regular fa-calendar"></i> Plan a Trip
+                        </a>
+                        <a href="experiences.html" class="welcome-cta-ghost">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Experiences
+                        </a>
+                    </div>
+
+                    <a href="trips.html" class="welcome-planner-strip" aria-label="Open My Trips planner">
+                        <span class="planner-strip-icon"><i class="fa-solid fa-sun"></i></span>
+                        <span class="planner-strip-copy">
+                            <strong id="weatherGreeting">Time for an adventure</strong>
+                            <small>Open My Trips &amp; budget planner</small>
+                        </span>
+                        <span class="planner-strip-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                </div>
+
+                <div class="welcome-hero-mosaic" aria-label="Curated destinations gallery">
+                    <div class="hero-mosaic-col">
+                        <button type="button" class="hero-tile tile-tall tile-arch-top" onclick="showDetails(1)" aria-label="Explore Santorini, Greece">
+                            <img src="images/santorini.jpg" alt="Santorini sunlit whitewashed steps">
+                            <span class="hero-tile-pill"><i class="fa-solid fa-location-dot"></i> Santorini</span>
+                        </button>
+                        <button type="button" class="hero-tile tile-short" onclick="showDetails(7)" aria-label="Explore Petra, Jordan">
+                            <img src="images/petra.jpg" alt="Petra rose-red Treasury canyon">
+                            <span class="hero-tile-pill"><i class="fa-solid fa-location-dot"></i> Petra</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-mosaic-col">
+                        <button type="button" class="hero-tile tile-short" onclick="showDetails(2)" aria-label="Explore Swiss Alps, Switzerland">
+                            <img src="images/swiss-alps.jpg" alt="Swiss Alps alpine lake and peaks">
+                            <span class="hero-tile-pill"><i class="fa-solid fa-location-dot"></i> Swiss Alps</span>
+                        </button>
+                        <button type="button" class="hero-tile tile-tall tile-arch-bottom" onclick="showDetails(8)" aria-label="Explore Maldives">
+                            <img src="images/maldives.jpg" alt="Maldives turquoise lagoon overwater villas">
+                            <span class="hero-tile-pill"><i class="fa-solid fa-location-dot"></i> Maldives</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-mosaic-emblem" aria-hidden="true">
+                        <i class="fa-solid fa-star"></i>
+                        <strong>4.9</strong>
+                        <span>12 Escapes</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DESTINATION SPOTLIGHTS -->
+            <section class="stories-section">
+                <div class="section-heading">
+                    <h2>Destination Spotlights</h2>
+                    <span>Tap a destination or theme for a quick preview</span>
+                </div>
+
+                <div class="stories">
+                    <div class="story" data-story="random" role="button" tabindex="0">
+                        <div class="story-ring add-story">
+                            <i class="fa-solid fa-shuffle"></i>
+                        </div>
+                        <span>Surprise Me</span>
+                    </div>
+                    <div class="story" data-story="0" role="button" tabindex="0">
+                        <div class="story-ring"><img src="images/santorini.jpg" alt="Greece"></div>
+                        <span>Greece</span>
+                    </div>
+                    <div class="story" data-story="1" role="button" tabindex="0">
+                        <div class="story-ring"><img src="images/venice.jpg" alt="Italy"></div>
+                        <span>Italy</span>
+                    </div>
+                    <div class="story" data-story="2" role="button" tabindex="0">
+                        <div class="story-ring"><img src="images/dubai.jpg" alt="Dubai"></div>
+                        <span>Dubai</span>
+                    </div>
+                    <div class="story" data-story="3" role="button" tabindex="0">
+                        <div class="story-ring"><img src="images/story-nature.jpg" alt="Nature"></div>
+                        <span>Nature</span>
+                    </div>
+                    <div class="story" data-story="4" role="button" tabindex="0">
+                        <div class="story-ring"><img src="images/story-adventure.jpg" alt="Adventure"></div>
+                        <span>Adventure</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTERACTIVE FEATURED SPOTLIGHT BANNER -->
+            <section class="featured-banner featured-slider" id="featuredSlider">
+                <img id="featuredHeroImg" src="images/swiss-alps.jpg" alt="Featured destination">
+                <div class="banner-overlay featured-slider-overlay">
+                    <div class="featured-meta-row">
+                        <span class="banner-label" id="featuredHeroLabel">FEATURED DESTINATION · SWITZERLAND</span>
+                        <span class="featured-rating-pill" id="featuredHeroRating"><i class="fa-solid fa-star"></i> 4.9 · Best Jun – Sep</span>
+                    </div>
+                    <h2 id="featuredHeroTitle">Escape into<br>the <span class="featured-title-accent">extraordinary.</span></h2>
+                    <p id="featuredHeroDesc">Snow-dusted peaks, emerald lakes, and unforgettable alpine trails curated for serene adventure.</p>
+                    <div class="featured-hero-actions">
+                        <button type="button" id="featuredHeroPrimaryBtn">
+                            View Destination <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button type="button" class="featured-ghost-btn" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
+                            Browse All
+                        </button>
+                    </div>
+
+                    <div class="featured-slider-controls">
+                        <div class="featured-dots" id="featuredDots">
+                            <button type="button" class="f-dot active" data-slide="0" aria-label="Slide 1"></button>
+                            <button type="button" class="f-dot" data-slide="1" aria-label="Slide 2"></button>
+                            <button type="button" class="f-dot" data-slide="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="featured-arrows">
+                            <button type="button" class="f-arrow" id="featuredPrevBtn" aria-label="Previous featured destination">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button type="button" class="f-arrow" id="featuredNextBtn" aria-label="Next featured destination">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DESTINATIONS -->
+            <section class="destinations-section" id="destinations">
+                <div class="section-heading destination-heading">
+                    <div>
+                        <p class="eyebrow">FIND YOUR NEXT ESCAPE</p>
+                        <h2>Popular destinations</h2>
+                    </div>
+                    <span class="destination-count" id="resultCount">12 DESTINATIONS</span>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active" data-sort="popular">
+                        <i class="fa-solid fa-fire"></i> Most visited
+                    </button>
+                    <button class="filter-btn" data-sort="cost">
+                        <i class="fa-solid fa-arrow-down-short-wide"></i> Lowest price
+                    </button>
+                    <button class="filter-btn" data-sort="favorites">
+                        <i class="fa-regular fa-heart"></i> Favorites
+                    </button>
+                </div>
+
+                <div class="destination-grid" id="destinationGrid"></div>
+                <p class="empty-message" id="emptyMessage" hidden>No destinations found. Try another search or category filter.</p>
+            </section>
+
+            <!-- CURATED EXPERIENCES PREVIEW -->
+            <section class="home-experiences-section">
+                <div class="section-heading home-exp-head">
+                    <div>
+                        <p class="eyebrow">BEYOND SIGHTSEEING</p>
+                        <h2>Unforgettable local experiences</h2>
+                    </div>
+                    <a href="experiences.html" class="view-all-link">
+                        Explore all 10 experiences <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="home-exp-grid">
+                    <a href="experiences.html" class="home-exp-card">
+                        <div class="home-exp-media">
+                            <img src="images/exp-petra-night.jpg" alt="Petra by Candlelight">
+                            <span class="home-exp-cat">Culture &amp; Heritage</span>
+                            <span class="home-exp-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                        </div>
+                        <div class="home-exp-body">
+                            <small><i class="fa-solid fa-location-dot"></i> Petra, Jordan · 3 hours</small>
+                            <h3>Petra by Candlelight &amp; Siq Walk</h3>
+                            <div class="home-exp-foot">
+                                <strong><span data-usd-price="65">₪241</span> <span>/ person</span></strong>
+                                <span class="home-exp-go">Explore →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="experiences.html" class="home-exp-card">
+                        <div class="home-exp-media">
+                            <img src="images/exp-cooking-santorini.jpg" alt="Santorini Caldera Cooking Class">
+                            <span class="home-exp-cat">Food &amp; Culinary</span>
+                            <span class="home-exp-rating"><i class="fa-solid fa-star"></i> 5.0</span>
+                        </div>
+                        <div class="home-exp-body">
+                            <small><i class="fa-solid fa-location-dot"></i> Santorini, Greece · 4.5 hours</small>
+                            <h3>Caldera Cooking &amp; Olive Oil Tasting</h3>
+                            <div class="home-exp-foot">
+                                <strong><span data-usd-price="125">₪463</span> <span>/ person</span></strong>
+                                <span class="home-exp-go">Explore →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="experiences.html" class="home-exp-card">
+                        <div class="home-exp-media">
+                            <img src="images/exp-dubai-safari.jpg" alt="Dubai Golden Dunes Safari">
+                            <span class="home-exp-cat">City &amp; Luxury</span>
+                            <span class="home-exp-rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                        </div>
+                        <div class="home-exp-body">
+                            <small><i class="fa-solid fa-location-dot"></i> Dubai, UAE · 6 hours</small>
+                            <h3>Golden Dunes Safari &amp; Marina Cruise</h3>
+                            <div class="home-exp-foot">
+                                <strong><span data-usd-price="145">₪537</span> <span>/ person</span></strong>
+                                <span class="home-exp-go">Explore →</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>✦ Safarly</span>
+                <p>Discover more. Experience more. Live more.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="index.html" class="active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="experiences.html">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Experiences</span>
+        </a>
+        <a href="trips.html">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Trips</span>
+        </a>
+        <a href="favorites.html">
+            <i class="fa-regular fa-heart"></i>
+            <span>Favorites</span>
+        </a>
+        <a href="#" id="mobileProfile">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+</div>
+
+<!-- COMPACT SPECIAL OFFER POPUP MODAL -->
+<div class="modal-overlay" id="promoDealModal" aria-label="Special trip discount offer">
+    <div class="modal-box promo-popup-box">
+        <button class="close-modal promo-close-x" id="closePromoModalBtn" type="button" aria-label="Close offer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="promo-popup-media">
+            <img id="promoImage" src="images/santorini.jpg" alt="Special travel deal">
+            <div class="promo-popup-media-overlay">
+                <span class="promo-badge" id="promoBadge">
+                    <i class="fa-solid fa-bolt"></i> FLASH DEAL · 25% OFF
+                </span>
+                <span class="promo-ribbon-mini" id="promoRibbonPct">-25%</span>
+            </div>
+        </div>
+
+        <div class="promo-popup-body">
+            <span class="promo-save-pill" id="promoSavePill">Save $112 / person</span>
+            <h2 id="promoHeading">Golden Sunset Escape to <span>Santorini</span></h2>
+            <p class="promo-desc" id="promoDesc">
+                Limited seasonal discount on our most-loved island getaway.
+            </p>
+
+            <div class="promo-price-timer-row">
+                <div class="promo-pricing">
+                    <span class="promo-old-price" id="promoOldPrice">$450</span>
+                    <strong class="promo-new-price" id="promoNewPrice">$338</strong>
+                    <span class="promo-per-person">/ person</span>
+                </div>
+
+                <div class="promo-countdown" aria-label="Offer ends in">
+                    <div class="cd-box"><strong id="cdDays">02</strong><small>D</small></div>
+                    <div class="cd-box"><strong id="cdHours">14</strong><small>H</small></div>
+                    <div class="cd-box"><strong id="cdMins">38</strong><small>M</small></div>
+                    <div class="cd-box"><strong id="cdSecs">52</strong><small>S</small></div>
+                </div>
+            </div>
+
+            <div class="promo-actions-row">
+                <button type="button" class="promo-claim-btn" id="promoClaimBtn">
+                    Claim Offer <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button type="button" class="promo-code-btn" id="promoCodeBtn">
+                    <i class="fa-regular fa-copy"></i> <strong id="promoCodeText">SAFAR25</strong>
+                </button>
+            </div>
+
+            <div class="promo-switcher" id="promoSwitcher">
+                <button type="button" class="promo-dot-btn active" data-deal-idx="0">Santorini -25%</button>
+                <button type="button" class="promo-dot-btn" data-deal-idx="1">Wadi Rum -20%</button>
+                <button type="button" class="promo-dot-btn" data-deal-idx="2">Bali -15%</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- INTERACTIVE STORY VIEWER MODAL -->
+<div class="modal-overlay" id="storyModal">
+    <div class="modal-box story-viewer-box">
+        <button class="close-modal" onclick="closeModal('storyModal')" aria-label="Close story">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="story-stage">
+            <div class="story-progress-bars" id="storyProgressBars"></div>
+            <img id="storyImage" src="" alt="Travel story">
+            <div class="story-stage-overlay">
+                <span class="story-header-tag" id="storyTag">
+                    <i class="fa-solid fa-location-dot"></i> GREECE
+                </span>
+
+                <div class="story-bottom-info">
+                    <h3 id="storyTitle">Santorini</h3>
+                    <p id="storyCaption"></p>
+                    <div class="story-bottom-actions">
+                        <button type="button" class="story-nav-btn" id="storyPrevBtn" aria-label="Previous story">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button type="button" class="story-explore-btn" id="storyExploreBtn">
+                            View Destination <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button type="button" class="story-nav-btn" id="storyNextBtn" aria-label="Next story">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DESTINATION DETAILS MODAL -->
+<div class="modal-overlay" id="detailsModal">
+
+    <div class="modal-box details-modal">
+
+        <button class="close-modal" onclick="closeModal('detailsModal')">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="details-gallery" id="detailsGallery"></div>
+
+        <div class="modal-content">
+
+            <p class="eyebrow">DISCOVER YOUR NEXT JOURNEY</p>
+
+            <h2 id="detailName">Destination Name</h2>
+
+            <p id="detailDescription" class="muted"></p>
+
+            <div class="details-stats">
+                <div>
+                    <i class="fa-solid fa-eye"></i>
+                    <span id="detailVisits"></span>
+                </div>
+                <div>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span id="detailCountry"></span>
+                </div>
+            </div>
+
+            <div id="detailWeatherCard" class="live-weather-card" hidden></div>
+
+            <div class="booking-panel">
+
+                <div class="booking-panel-head">
+                    <span class="booking-panel-icon"><i class="fa-solid fa-route"></i></span>
+                    <div>
+                        <h3>Plan your journey</h3>
+                        <p class="booking-panel-sub">Choose your departure city and travel agency for an instant estimate</p>
+                    </div>
+                </div>
+
+                <div class="deal-applied-banner" id="dealAppliedBanner" hidden>
+                    <span><i class="fa-solid fa-tag"></i> <span id="dealAppliedText"></span></span>
+                    <strong id="dealAppliedCode"></strong>
+                </div>
+
+                <div class="booking-fields-grid">
+                    <div class="booking-field">
+                        <label for="departureLocation"><i class="fa-solid fa-plane-departure"></i> Where are you travelling from?</label>
+                        <div class="booking-select-wrap">
+                            <i class="fa-solid fa-location-dot booking-select-icon"></i>
+                            <select id="departureLocation">
+                                <option value="Nablus">Nablus, Palestine</option>
+                                <option value="Ramallah">Ramallah, Palestine</option>
+                                <option value="Jerusalem">Jerusalem, Palestine</option>
+                                <option value="Amman">Amman, Jordan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="agencySelect"><i class="fa-solid fa-briefcase"></i> Choose your travel agency</label>
+                        <div class="booking-select-wrap">
+                            <i class="fa-solid fa-building booking-select-icon"></i>
+                            <select id="agencySelect"></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="estimated-price">
+                    <div class="est-price-top">
+                        <span class="est-label"><i class="fa-solid fa-calculator"></i> Estimated trip cost / person</span>
+                        <span class="est-badge"><i class="fa-solid fa-bolt"></i> Instant Estimate</span>
+                    </div>
+                    <strong id="estimatedPrice">₪0</strong>
+                    <div class="est-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <small id="priceExplanation">
+                            Estimated price, not a confirmed booking.
+                        </small>
+                    </div>
+                </div>
+
+                <button class="login-btn booking-submit-btn" id="planTripBtn">
+                    <i class="fa-solid fa-calendar-plus"></i> Add to My Trips <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+
+    <div class="modal-box profile-modal">
+
+        <button class="close-modal" onclick="closeModal('profileModal')">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="profile-cover">
+            <span><i class="fa-solid fa-earth-americas"></i> TRAVELER PROFILE</span>
+            <small>Personal planner · community memories</small>
+        </div>
+
+        <div class="profile-header professional-profile-header">
+            <div class="profile-photo" id="profilePhoto">T</div>
+
+            <div>
+                <h2 id="profileName">Traveler</h2>
+                <p id="profileEmail" class="muted"></p>
+                <div class="profile-trust-row">
+                    <span><i class="fa-solid fa-circle-check"></i> Account owner</span>
+                    <span><i class="fa-solid fa-camera"></i> Community memories</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+            <div>
+                <strong id="postCount">0</strong>
+                <span>Posts</span>
+            </div>
+            <div>
+                <strong id="favoriteCount">0</strong>
+                <span>Favorites</span>
+            </div>
+            <div>
+                <strong id="tripCount">0</strong>
+                <span>Trips</span>
+            </div>
+            <div>
+                <strong id="countryCount">0</strong>
+                <span>Places shared</span>
+            </div>
+        </div>
+
+        <div class="profile-heading">
+            <div>
+                <h3>My Travel Memories</h3>
+                <p class="profile-memory-caption">Only memories published from your account appear here.</p>
+            </div>
+
+            <button class="create-post-btn" onclick="openPostModal()">
+                <i class="fa-solid fa-plus"></i> New Memory
+            </button>
+        </div>
+
+        <div class="memory-grid" id="memoryGrid"></div>
+
+    </div>
+</div>
+
+
+<!-- CREATE MEMORY POST -->
+<div class="modal-overlay" id="postModal">
+
+    <div class="modal-box post-modal">
+
+        <button class="close-modal" onclick="closeModal('postModal')">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-content">
+
+            <p class="eyebrow">SHARE YOUR EXPERIENCE</p>
+            <h2>Create a memory</h2>
+            <p class="muted">Share a beautiful moment from your journey.</p>
+
+            <form id="postForm">
+
+                <label for="memoryImage">Choose a photo</label>
+                <div class="photo-dropzone" data-dropzone>
+                    <input type="file" id="memoryImage" class="photo-dropzone-input" accept="image/*" required>
+                    <div class="photo-dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <div class="photo-dropzone-text">
+                        <strong class="photo-dropzone-title">Click to upload a travel photo</strong>
+                        <span class="photo-dropzone-sub">JPG, PNG or WebP · up to 2 MB</span>
+                    </div>
+                </div>
+
+                <label>Location</label>
+                <input type="text" id="memoryLocation"
+                       placeholder="e.g. Wadi Rum, Jordan" required>
+
+                <label>Your story</label>
+                <textarea id="memoryCaption"
+                          placeholder="Write about your experience..."
+                          rows="4" required></textarea>
+
+                <button class="login-btn" type="submit">
+                    Share Memory <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script src="js/safarly-utils.js?v=22"></script>
+<script src="script.js?v=13"></script>
+<script src="js/account-menu.js?v=11"></script>
+<script src="js/rag-knowledge.js?v=11"></script>
+<script src="js/rag-chat.js?v=11"></script>
+</body>
+</html>

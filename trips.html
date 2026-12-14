@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safarly | My Trips &amp; Budget Planner</title>
+    <link rel="icon" type="image/svg+xml" href="images/safarly-icon.svg">
+    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="css/enhancements.css?v=22">
+    <link rel="stylesheet" href="css/trips.css?v=19">
+    <link rel="stylesheet" href="css/rag-chat.css?v=12">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,500..600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app page-app" id="mainApp">
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+        <a href="index.html" class="brand dark-brand">
+            <span class="brand-emblem" aria-hidden="true"><svg class="brand-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.55"/><path d="M16 5.5L18.9 13.1L26.5 16L18.9 18.9L16 26.5L13.1 18.9L5.5 16L13.1 13.1L16 5.5Z" fill="currentColor"/><circle cx="16" cy="16" r="2.3" fill="#17342b"/></svg></span>
+            <span class="brand-wordmark">Safar<span class="brand-accent">ly</span></span>
+        </a>
+
+        <div class="top-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="searchInput" placeholder="Search your trips, countries, agencies...">
+        </div>
+
+        <div class="top-actions">
+            <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Change theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button class="icon-btn" id="notificationsBtn" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <button class="profile-avatar" id="profileAvatar" aria-label="My Profile">
+                T
+            </button>
+
+            <button class="logout-btn" id="logoutBtn">Log out</button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <p class="side-title">MENU</p>
+            <a href="index.html" class="side-link" data-page="home">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a href="experiences.html" class="side-link" data-page="experiences">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Experiences
+            </a>
+            <a href="favorites.html" class="side-link" data-page="favorites">
+                <i class="fa-regular fa-heart"></i> Favorites
+                <span class="nav-badge" data-badge="favorites" hidden>0</span>
+            </a>
+            <a href="trips.html" class="side-link active" data-page="trips">
+                <i class="fa-regular fa-calendar"></i> My Trips
+                <span class="nav-badge" data-badge="trips" hidden>0</span>
+            </a>
+            <a href="about.html" class="side-link" data-page="about">
+                <i class="fa-regular fa-circle-question"></i> About
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="travel-tip">
+                    <i class="fa-solid fa-calculator"></i>
+                    <h3>Smart Budgeting</h3>
+                    <p>Compare flights, stays, meals &amp; activities before you book.</p>
+                </div>
+                <a href="profile.html" class="side-link">
+                    <i class="fa-regular fa-user"></i> My Profile
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <!-- HEADER -->
+            <section class="page-hero-header">
+                <div class="hero-title-wrap">
+                    <p class="eyebrow">JOURNEY PLANNER</p>
+                    <h1>My Trips<span>.</span></h1>
+                    <p class="muted">Organize your itineraries, view routes on the map, and track your spending effortlessly.</p>
+                </div>
+                <div class="header-cta-group">
+                    <button class="secondary-action-btn subtle-btn" id="printTripsBtn" type="button" title="Print or save as PDF">
+                        <i class="fa-solid fa-print"></i> Print
+                    </button>
+                    <button class="secondary-action-btn subtle-btn" id="openBudgetLimitBtn" type="button">
+                        <i class="fa-solid fa-sliders"></i> Budget Goal
+                    </button>
+                    <button class="primary-action-btn" id="openNewTripBtn" type="button">
+                        <i class="fa-solid fa-plus"></i> Plan New Trip
+                    </button>
+                </div>
+            </section>
+
+            <!-- BUDGET SUMMARY & CALCULATOR DASHBOARD -->
+            <section class="budget-dashboard" aria-label="Budget overview">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fa-solid fa-suitcase-rolling"></i></div>
+                        <div class="kpi-text">
+                            <span>Planned Trips</span>
+                            <strong id="kpiTripCount">0</strong>
+                            <small id="kpiTripSub">No trips planned yet</small>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon gold"><i class="fa-solid fa-wallet"></i></div>
+                        <div class="kpi-text">
+                            <span>Estimated Spend</span>
+                            <strong id="kpiTotalBudget">$0</strong>
+                            <small id="kpiAvgBudget">$0 avg per trip</small>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="kpi-text">
+                            <span>Trip Scope</span>
+                            <strong id="kpiDaysTravelers">0 days</strong>
+                            <small id="kpiTravelerSub">0 total travelers</small>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon target"><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="kpi-text">
+                            <span id="kpiBudgetModeLabel">Budget Target</span>
+                            <strong id="kpiBudgetTarget">$2,500</strong>
+                            <small id="kpiBudgetRemaining" class="status-ok">$2,500 remaining</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLEAN 2-COLUMN BUDGET OVERVIEW CARD -->
+                <div class="budget-breakdown-card" id="budgetBreakdownCard">
+                    <div class="breakdown-top">
+                        <div>
+                            <p class="eyebrow">BUDGET OVERVIEW</p>
+                            <h2>Spending Goal &amp; Breakdown</h2>
+                        </div>
+                        <div class="breakdown-top-right">
+                            <div class="target-mode-toggle" role="group" aria-label="Budget target mode">
+                                <button type="button" class="mode-btn active" data-target-mode="total">Total</button>
+                                <button type="button" class="mode-btn" data-target-mode="per-person">Per Person</button>
+                            </div>
+                            <button type="button" class="budget-collapse-btn" id="toggleBudgetDetailsBtn" aria-expanded="true">
+                                <i class="fa-solid fa-chevron-up"></i> <span>Hide</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="budget-details-body" id="budgetDetailsBody">
+                        <div class="budget-columns-grid">
+                            <!-- LEFT PANEL: SPENDING GOAL -->
+                            <div class="budget-panel goal-panel">
+                                <div class="budget-panel-head">
+                                    <div>
+                                        <h3>1. Spending Goal</h3>
+                                        <p class="panel-hint">Track active trips against your budget cap</p>
+                                    </div>
+                                    <span class="budget-pill" id="budgetStatusPill">0% used</span>
+                                </div>
+
+                                <div class="target-progress-wrap">
+                                    <div class="target-progress-track">
+                                        <div class="target-progress-fill" id="budgetProgressFill" style="width: 0%;"></div>
+                                    </div>
+                                    <div class="target-progress-labels">
+                                        <span id="progressSpentLabel">Estimated Total: $0</span>
+                                        <span id="progressLimitLabel">Target Limit: $2,500</span>
+                                    </div>
+                                </div>
+
+                                <div class="quick-target-strip">
+                                    <span class="quick-target-label">Quick cap:</span>
+                                    <button type="button" class="quick-target-btn" data-quick-limit="500">$500</button>
+                                    <button type="button" class="quick-target-btn" data-quick-limit="1000">$1K</button>
+                                    <button type="button" class="quick-target-btn" data-quick-limit="2500">$2.5K</button>
+                                    <button type="button" class="quick-target-btn" data-quick-limit="5000">$5K</button>
+                                    <button type="button" class="quick-target-btn" data-quick-limit="10000">$10K</button>
+                                    <button type="button" class="quick-target-btn custom-cap-btn" data-quick-limit="custom">Custom</button>
+                                </div>
+                            </div>
+
+                            <!-- RIGHT PANEL: WHERE YOUR MONEY GOES -->
+                            <div class="budget-panel category-panel">
+                                <div class="budget-panel-head">
+                                    <div>
+                                        <h3>2. Where Your Money Goes</h3>
+                                        <p class="panel-hint">Cost distribution across active trips</p>
+                                    </div>
+                                </div>
+
+                                <div class="category-bar" id="categoryBar" aria-label="Cost distribution by category">
+                                    <div class="cat-seg seg-transport" id="segTransport" style="width: 0%;" title="Flights & Transport"></div>
+                                    <div class="cat-seg seg-accom" id="segAccom" style="width: 0%;" title="Accommodation"></div>
+                                    <div class="cat-seg seg-food" id="segFood" style="width: 0%;" title="Food & Dining"></div>
+                                    <div class="cat-seg seg-activities" id="segActivities" style="width: 0%;" title="Activities & Experiences"></div>
+                                </div>
+
+                                <div class="category-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-dot dot-transport"></span>
+                                        <div class="legend-text">
+                                            <small>Transport</small>
+                                            <strong id="totalTransportCost">$0</strong>
+                                        </div>
+                                        <span class="legend-pct" id="pctTransport">0%</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-dot dot-accom"></span>
+                                        <div class="legend-text">
+                                            <small>Accommodation</small>
+                                            <strong id="totalAccomCost">$0</strong>
+                                        </div>
+                                        <span class="legend-pct" id="pctAccom">0%</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-dot dot-food"></span>
+                                        <div class="legend-text">
+                                            <small>Food &amp; Dining</small>
+                                            <strong id="totalFoodCost">$0</strong>
+                                        </div>
+                                        <span class="legend-pct" id="pctFood">0%</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-dot dot-activities"></span>
+                                        <div class="legend-text">
+                                            <small>Activities</small>
+                                            <strong id="totalActivitiesCost">$0</strong>
+                                        </div>
+                                        <span class="legend-pct" id="pctActivities">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTERS & SORTING -->
+            <section class="trips-list-section">
+                <div class="section-heading trips-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ITINERARIES</p>
+                        <h2>Saved Journeys</h2>
+                    </div>
+                    <span class="destination-count" id="tripResultsCount">00 TRIPS</span>
+                </div>
+
+                <div class="trips-toolbar">
+                    <div class="filters" role="tablist" aria-label="Filter trips by status">
+                        <button class="filter-btn active" data-status="all" type="button">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>All Trips</span>
+                            <em class="filter-count" id="countAllTrips">0</em>
+                        </button>
+                        <button class="filter-btn" data-status="planning" type="button">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                            <span>Planning</span>
+                            <em class="filter-count" id="countPlanningTrips">0</em>
+                        </button>
+                        <button class="filter-btn" data-status="confirmed" type="button">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Confirmed</span>
+                            <em class="filter-count" id="countConfirmedTrips">0</em>
+                        </button>
+                        <button class="filter-btn" data-status="completed" type="button">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                            <span>Completed</span>
+                            <em class="filter-count" id="countCompletedTrips">0</em>
+                        </button>
+                    </div>
+
+                    <div class="toolbar-right-group">
+                        <span class="toolbar-live-pill" id="toolbarSummaryPill">
+                            <i class="fa-solid fa-compass"></i>
+                            <span id="toolbarSummaryText">0 journeys</span>
+                        </span>
+                        <span class="toolbar-divider" aria-hidden="true"></span>
+                        <div class="sort-control">
+                            <label for="tripSort"><i class="fa-solid fa-arrow-down-wide-short"></i> Sort</label>
+                            <select id="tripSort">
+                                <option value="newest">Newest First</option>
+                                <option value="budget-asc">Lowest Budget</option>
+                                <option value="budget-desc">Highest Budget</option>
+                                <option value="date-asc">Soonest Date</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRIP CARDS GRID -->
+                <div class="trips-grid" id="tripsGrid"></div>
+
+                <!-- EMPTY STATE -->
+                <div class="trips-empty-state" id="tripsEmptyState" hidden>
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 id="emptyStateTitle">No trips planned yet</h3>
+                    <p class="muted" id="emptyStateDesc">
+                        Start planning your next getaway with our interactive budget calculator, or load sample trips to explore all features right away.
+                    </p>
+                    <div class="empty-actions">
+                        <button class="primary-action-btn" id="emptyNewTripBtn" type="button">
+                            <i class="fa-solid fa-plus"></i> Plan Your First Trip
+                        </button>
+                        <button class="secondary-action-btn" id="loadSampleTripsBtn" type="button">
+                            <i class="fa-solid fa-sparkles"></i> Load Sample Trips
+                        </button>
+                        <a href="index.html#destinations" class="secondary-action-btn">
+                            <i class="fa-regular fa-compass"></i> Browse Destinations
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>✦ Safarly</span>
+                <p>Discover more. Plan smarter. Experience more.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="index.html" data-page="home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="experiences.html" data-page="experiences">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Experiences</span>
+        </a>
+        <a href="trips.html" class="active" data-page="trips">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Trips</span>
+        </a>
+        <a href="favorites.html" data-page="favorites">
+            <i class="fa-regular fa-heart"></i>
+            <span>Favorites</span>
+        </a>
+        <a href="about.html" data-page="about">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>About</span>
+        </a>
+    </nav>
+</div>
+
+<!-- INTERACTIVE ROUTE MAP -->
+<div class="modal-overlay" id="routeMapModal" aria-hidden="true">
+    <div class="modal-box route-map-modal">
+        <button class="close-modal" id="closeRouteMapBtn" type="button" aria-label="Close route map"><i class="fa-solid fa-xmark"></i></button>
+        <div class="route-map-modal-head">
+            <p class="eyebrow">YOUR STEP-BY-STEP JOURNEY</p>
+            <h2 id="routeMapTitle">Your Trip Route</h2>
+            <p class="muted" id="routeMapSubtitle">A clear visual overview of your planned travel path.</p>
+        </div>
+        <div id="routeMapWeatherCard" class="live-weather-card" hidden></div>
+        <div class="route-map-shell"><div id="interactiveRouteMap" aria-label="Interactive route map"></div></div>
+        <div class="route-map-legend"><span><i class="fa-solid fa-plane"></i> Flight</span><span><i class="fa-solid fa-car-side"></i> Road / Transfer</span><span><i class="fa-solid fa-location-dot"></i> Stop</span></div>
+        <div class="route-steps" id="routeSteps"></div>
+        <div class="route-map-alert" id="routeMapAlert" hidden></div>
+        <div class="route-map-actions" id="routeMapActions"></div>
+    </div>
+</div>
+
+<!-- ADD / EDIT TRIP MODAL -->
+<div class="modal-overlay" id="tripFormModal">
+    <div class="modal-box trip-modal">
+        <button class="close-modal" id="closeTripModalBtn" type="button" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-content">
+            <p class="eyebrow" id="tripModalEyebrow">PLAN A NEW JOURNEY</p>
+            <h2 id="tripModalTitle">Add New Trip</h2>
+            <p class="muted">Enter your destination and customize the budget breakdown below.</p>
+
+            <form id="tripForm" class="trip-form">
+                <input type="hidden" id="tripId">
+
+                <div class="form-section-title">
+                    <i class="fa-solid fa-location-dot"></i> Destination &amp; Schedule
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="tripName">Destination Name * <span class="field-lock-badge" id="nameLockBadge" hidden><i class="fa-solid fa-lock"></i> Fixed</span></label>
+                        <input type="text" id="tripName" placeholder="e.g. Barcelona, Rome, Tokyo..." required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="tripCountry">Country * <span class="field-lock-badge" id="countryLockBadge" hidden><i class="fa-solid fa-lock"></i> Fixed</span></label>
+                        <input type="text" id="tripCountry" placeholder="e.g. Spain, Italy, Japan..." required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="tripDeparture">Departure From</label>
+                        <select id="tripDeparture">
+                            <option value="Nablus">Nablus, Palestine (+$35 / person)</option>
+                            <option value="Ramallah">Ramallah, Palestine (+$30 / person)</option>
+                            <option value="Jerusalem">Jerusalem, Palestine (+$20 / person)</option>
+                            <option value="Amman">Amman, Jordan (+$15 / person)</option>
+                            <option value="Self-Arranged">Self-Arranged (+$0)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="tripAgency">How would you like to book?</label>
+                        <select id="tripAgency"></select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="tripStartDate">Start Date</label>
+                        <input type="date" id="tripStartDate">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="tripEndDate">End Date</label>
+                        <input type="date" id="tripEndDate">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="tripDays">Duration (Days) *</label>
+                        <input type="number" id="tripDays" min="1" max="60" value="4" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="tripTravelers">Travelers *</label>
+                        <input type="number" id="tripTravelers" min="1" max="20" value="2" required>
+                    </div>
+
+                    <div class="form-field full-span">
+                        <label for="tripStatus">Trip Status</label>
+                        <select id="tripStatus">
+                            <option value="planning">Planning</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="tripFormWeatherCard" class="live-weather-card" hidden></div>
+
+                <section class="price-reference-panel" id="priceReferencePanel" aria-live="polite" hidden>
+                    <div class="reference-head">
+                        <div>
+                            <span class="reference-eyebrow"><i class="fa-solid fa-shield-heart"></i> TRANSPARENT SELF-BOOK ESTIMATE</span>
+                            <h3 id="referenceRouteTitle">Choose a destination to see a realistic route</h3>
+                        </div>
+                        <span class="reference-airport" id="referenceAirport">—</span>
+                    </div>
+                    <p class="reference-copy" id="referenceCopy"></p>
+                    <div class="reference-costs">
+                        <span>Flight <strong id="referenceFlight">—</strong></span>
+                        <span>Airport access <strong id="referenceAccess">—</strong></span>
+                        <span>Arrival transfer <strong id="referenceTransfer">—</strong></span>
+                    </div>
+                    <div class="reference-links" id="referenceLinks"></div>
+                    <p class="reference-note"><i class="fa-solid fa-circle-info"></i> Prices are planning estimates. Open a source to check your live dates, baggage and cancellation terms before you book.</p>
+                </section>
+
+                <div class="budget-section-header">
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-wallet"></i> Trip Budget Estimate
+                    </div>
+                    <div class="budget-style-presets" id="budgetStylePresets" aria-label="Quick travel style presets">
+                        <button type="button" class="style-preset-btn" data-style-preset="budget">Budget</button>
+                        <button type="button" class="style-preset-btn active" data-style-preset="balanced">Balanced</button>
+                        <button type="button" class="style-preset-btn" data-style-preset="luxury">Luxury</button>
+                    </div>
+                </div>
+
+                <div class="form-grid-2 budget-fields-grid">
+                    <div class="form-field">
+                        <label for="budgetTransport"><i class="fa-solid fa-plane"></i> Transport</label>
+                        <select id="budgetTransport" required>
+                            <option value="75">Regional Transfer / Bus ($75)</option>
+                            <option value="220" selected>Economy Class Flight ($220)</option>
+                            <option value="380">Standard Round-Trip Flight ($380)</option>
+                            <option value="620">Premium Economy Flight ($620)</option>
+                            <option value="1150">Business Class Flight ($1,150)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="budgetAccommodation"><i class="fa-solid fa-bed"></i> Stay</label>
+                        <select id="budgetAccommodation" required>
+                            <option value="55">Budget Hotel / Desert Camp ($55 / night)</option>
+                            <option value="110" selected>3-Star Boutique Hotel ($110 / night)</option>
+                            <option value="185">4-Star Comfort Hotel ($185 / night)</option>
+                            <option value="320">5-Star Luxury Resort ($320 / night)</option>
+                            <option value="520">Private Villa / Suite ($520 / night)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="budgetFood"><i class="fa-solid fa-utensils"></i> Food &amp; Dining</label>
+                        <select id="budgetFood" required>
+                            <option value="25">Local Cafés &amp; Street Food ($25 / day)</option>
+                            <option value="45" selected>Casual Restaurants ($45 / day)</option>
+                            <option value="75">Mid-Range &amp; Rooftop Dining ($75 / day)</option>
+                            <option value="130">Fine Dining Experience ($130 / day)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="budgetActivities"><i class="fa-solid fa-compass"></i> Activities</label>
+                        <select id="budgetActivities" required>
+                            <option value="0">Self-Guided / Relaxing ($0)</option>
+                            <option value="70">Essential Sightseeing ($70)</option>
+                            <option value="150" selected>Guided Tours &amp; Excursions ($150)</option>
+                            <option value="280">Curated VIP Experiences ($280)</option>
+                            <option value="450">Full Adventure Package ($450)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- REAL-TIME ESTIMATOR BOX -->
+                <div class="live-calculator-box">
+                    <div class="calc-totals-row">
+                        <div class="calc-total-main">
+                            <span class="calc-eyebrow">Estimated Trip Total</span>
+                            <strong class="calc-grand" id="liveGrandTotal">₪0</strong>
+                            <small class="calc-departure-note" id="liveDepartureNote"></small>
+                        </div>
+                        <div class="calc-sub-metrics">
+                            <div class="calc-metric-pill">
+                                <span>Per person</span>
+                                <strong id="livePerPerson">₪0</strong>
+                            </div>
+                            <div class="calc-metric-pill">
+                                <span>Per day</span>
+                                <strong id="livePerDay">₪0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-breakdown-pills">
+                        <div class="calc-mini-cell">
+                            <span><i class="fa-solid fa-plane"></i> Transport</span>
+                            <strong id="calcTransport">₪0</strong>
+                        </div>
+                        <div class="calc-mini-cell">
+                            <span><i class="fa-solid fa-bed"></i> Stay</span>
+                            <strong id="calcAccom">₪0</strong>
+                        </div>
+                        <div class="calc-mini-cell">
+                            <span><i class="fa-solid fa-utensils"></i> Food</span>
+                            <strong id="calcFood">₪0</strong>
+                        </div>
+                        <div class="calc-mini-cell">
+                            <span><i class="fa-solid fa-compass"></i> Activities</span>
+                            <strong id="calcActivities">₪0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="tripNotes">Trip Notes &amp; Reminders</label>
+                    <textarea id="tripNotes" rows="3" placeholder="Hotel preferences, flight numbers, packing reminders, must-see spots..."></textarea>
+                </div>
+
+                <div class="modal-form-actions">
+                    <button type="button" class="secondary-action-btn" id="cancelTripFormBtn">Cancel</button>
+                    <button type="submit" class="primary-action-btn" id="saveTripSubmitBtn">
+                        <i class="fa-solid fa-check"></i> Save Trip
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-overlay" id="deleteTripModal">
+    <div class="modal-box confirm-modal">
+        <button class="close-modal" id="closeDeleteModalBtn" type="button" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-content">
+            <div class="confirm-icon">
+                <i class="fa-regular fa-trash-can"></i>
+            </div>
+            <h2>Delete this trip?</h2>
+            <p class="muted" id="deleteConfirmMessage">
+                Are you sure you want to remove this trip from your planner? This action cannot be undone.
+            </p>
+            <div class="modal-form-actions">
+                <button type="button" class="secondary-action-btn" id="cancelDeleteBtn">Keep Trip</button>
+                <button type="button" class="danger-action-btn" id="confirmDeleteBtn">
+                    <i class="fa-regular fa-trash-can"></i> Delete Trip
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BUDGET LIMIT MODAL -->
+<div class="modal-overlay" id="budgetLimitModal">
+    <div class="modal-box confirm-modal">
+        <button class="close-modal" id="closeBudgetLimitBtn" type="button" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-content">
+            <p class="eyebrow">PERSONAL TRAVEL TARGET</p>
+            <h2>Set Budget Limit</h2>
+            <p class="muted">Choose your overall target budget across all planned trips. We'll alert you if your plans exceed it.</p>
+
+            <form id="budgetLimitForm" class="trip-form">
+                <div class="form-field">
+                    <label for="budgetLimitInput">Target Budget (USD)</label>
+                    <input type="number" id="budgetLimitInput" min="100" step="50" value="2500" required>
+                </div>
+
+                <div class="preset-chips">
+                    <button type="button" class="preset-chip" data-limit="1500">$1,500</button>
+                    <button type="button" class="preset-chip" data-limit="2500">$2,500</button>
+                    <button type="button" class="preset-chip" data-limit="5000">$5,000</button>
+                    <button type="button" class="preset-chip" data-limit="10000">$10,000</button>
+                </div>
+
+                <div class="modal-form-actions">
+                    <button type="button" class="secondary-action-btn" id="cancelBudgetLimitBtn">Cancel</button>
+                    <button type="submit" class="primary-action-btn">Save Target</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- SIMULATED PAYMENT / DEMO CHECKOUT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+    <div class="modal-box payment-modal">
+        <button class="close-modal" id="closePaymentBtn" type="button" aria-label="Close payment modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-content">
+            <div class="demo-payment-notice">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span><strong>Demo Simulation Only:</strong> Front-End preview — no real money or card is charged.</span>
+            </div>
+
+            <p class="eyebrow">SIMULATED BOOKING CHECKOUT</p>
+            <h2>Confirm &amp; Pay</h2>
+
+            <!-- TRIP SUMMARY BAR -->
+            <div class="pay-trip-summary">
+                <img id="payTripImg" src="images/santorini.jpg" alt="">
+                <div class="pay-trip-info">
+                    <strong id="payTripName">Santorini, Greece</strong>
+                    <small id="payTripMeta">2 travelers · 5 days · Blue Sky Travel</small>
+                </div>
+                <div class="pay-trip-amount">
+                    <span>Total Due</span>
+                    <strong id="payTripTotal">$0</strong>
+                </div>
+            </div>
+
+            <!-- PAYMENT METHOD TABS -->
+            <div class="pay-method-tabs" role="tablist" aria-label="Choose simulated payment method">
+                <button type="button" class="pay-tab active" data-pay-method="card">
+                    <i class="fa-regular fa-credit-card"></i> Card (Demo)
+                </button>
+                <button type="button" class="pay-tab" data-pay-method="paypal">
+                    <i class="fa-brands fa-paypal"></i> PayPal (Demo)
+                </button>
+                <button type="button" class="pay-tab" data-pay-method="agency">
+                    <i class="fa-solid fa-building-columns"></i> Pay at Agency
+                </button>
+            </div>
+
+            <form id="paymentForm" class="payment-form" novalidate>
+                <!-- METHOD 1: DEMO CREDIT CARD -->
+                <div class="pay-panel" id="payPanelCard">
+                    <div class="virtual-card-preview">
+                        <div class="vc-top">
+                            <span class="vc-brand"><i class="fa-solid fa-compass"></i> Safarly Demo</span>
+                            <span class="vc-chip"><i class="fa-solid fa-wifi"></i></span>
+                        </div>
+                        <div class="vc-number" id="vcNumberPreview">•••• •••• •••• ••••</div>
+                        <div class="vc-bottom">
+                            <div>
+                                <small>CARDHOLDER</small>
+                                <strong id="vcNamePreview">TRAVELER NAME</strong>
+                            </div>
+                            <div>
+                                <small>EXPIRES</small>
+                                <strong id="vcExpiryPreview">MM/YY</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fill-demo-row">
+                        <small class="muted">Testing or presenting? Fill safe dummy card details:</small>
+                        <button type="button" class="fill-demo-btn" id="fillDemoCardBtn">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Fill Test Card
+                        </button>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field full-span">
+                            <label for="payCardName">Cardholder Name *</label>
+                            <input type="text" id="payCardName" placeholder="e.g. Sara Ahmad" autocomplete="off">
+                        </div>
+                        <div class="form-field full-span">
+                            <label for="payCardNumber">Demo Card Number (16 digits) *</label>
+                            <input type="text" id="payCardNumber" inputmode="numeric" maxlength="19" placeholder="4532 8821 0041 4242" autocomplete="off">
+                        </div>
+                        <div class="form-field">
+                            <label for="payCardExpiry">Expiry (MM/YY) *</label>
+                            <input type="text" id="payCardExpiry" maxlength="5" placeholder="08/28" autocomplete="off">
+                        </div>
+                        <div class="form-field">
+                            <label for="payCardCvv">CVV (3 digits) *</label>
+                            <input type="password" id="payCardCvv" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- METHOD 2: SIMULATED PAYPAL -->
+                <div class="pay-panel" id="payPanelPaypal" hidden>
+                    <div class="paypal-info-box">
+                        <i class="fa-brands fa-paypal"></i>
+                        <div>
+                            <strong>Simulated PayPal Express</strong>
+                            <p class="muted">Enter any email to simulate an instant PayPal approval — no redirect or real account charge.</p>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="payPaypalName">Full Name *</label>
+                        <input type="text" id="payPaypalName" placeholder="e.g. Sara Ahmad">
+                    </div>
+                    <div class="form-field" style="margin-top: 12px;">
+                        <label for="payPaypalEmail">PayPal Email *</label>
+                        <input type="email" id="payPaypalEmail" placeholder="traveler@example.com">
+                    </div>
+                </div>
+
+                <!-- METHOD 3: PAY AT AGENCY (CASH) -->
+                <div class="pay-panel" id="payPanelAgency" hidden>
+                    <div class="agency-info-box">
+                        <i class="fa-solid fa-store"></i>
+                        <div>
+                            <strong id="payAgencyOfficeName">Selected Travel Agency</strong>
+                            <p class="muted" id="payAgencyOfficeHint">Reserve your itinerary online now and complete payment in person at the agency office before departure.</p>
+                        </div>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="payAgencyFullName">Traveler Full Name *</label>
+                            <input type="text" id="payAgencyFullName" placeholder="e.g. Sara Ahmad">
+                        </div>
+                        <div class="form-field">
+                            <label for="payAgencyPhone">Contact Phone *</label>
+                            <input type="tel" id="payAgencyPhone" placeholder="e.g. +970 59 000 0000">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-form-actions">
+                    <button type="button" class="secondary-action-btn" id="cancelPaymentBtn">Cancel</button>
+                    <button type="submit" class="primary-action-btn pay-submit-btn" id="confirmPaymentBtn">
+                        <i class="fa-solid fa-lock"></i> <span id="confirmPaymentLabel">Confirm Demo Payment</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- BOOKING CONFIRMATION RECEIPT MODAL -->
+<div class="modal-overlay" id="receiptModal">
+    <div class="modal-box receipt-modal">
+        <button class="close-modal" id="closeReceiptBtn" type="button" aria-label="Close receipt">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-content">
+            <div class="receipt-check-badge">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <p class="eyebrow" style="text-align:center;">BOOKING CONFIRMED · DEMO VOUCHER</p>
+            <h2 style="text-align:center;">Trip Booking Receipt</h2>
+            <p class="muted" style="text-align:center;" id="receiptSubtitle">Your simulated booking has been confirmed and saved locally.</p>
+
+            <div class="receipt-voucher">
+                <div class="receipt-ref-row">
+                    <span>Booking Reference</span>
+                    <strong id="receiptRef">TV-2026-0000</strong>
+                </div>
+
+                <div class="receipt-rows" id="receiptDetailsRows"></div>
+
+                <div class="receipt-total-row">
+                    <span>Total Amount</span>
+                    <strong id="receiptTotal">$0</strong>
+                </div>
+
+                <p class="receipt-demo-footnote">
+                    <i class="fa-solid fa-circle-info"></i> Simulated receipt generated for Front-End demonstration only (no real transaction processed).
+                </p>
+            </div>
+
+            <div class="modal-form-actions" style="justify-content:center;">
+                <button type="button" class="secondary-action-btn" id="printReceiptBtn">
+                    <i class="fa-solid fa-print"></i> Print Receipt
+                </button>
+                <button type="button" class="primary-action-btn" id="doneReceiptBtn">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- RATE COMPLETED TRIP MODAL -->
+<div class="modal-overlay" id="reviewModal">
+    <div class="modal-box review-modal">
+        <button class="close-modal" id="closeReviewBtn" type="button" aria-label="Close rating modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-content">
+            <div class="review-modal-head">
+                <img id="reviewTripImg" src="images/santorini.jpg" alt="">
+                <div>
+                    <p class="eyebrow">TRIP COMPLETED · YOUR FEEDBACK</p>
+                    <h2 id="reviewModalTitle">Rate Your Trip</h2>
+                </div>
+            </div>
+
+            <form id="reviewForm" class="review-form">
+                <div class="star-picker-wrap">
+                    <div class="overall-star-head">
+                        <span class="overall-star-label"><i class="fa-solid fa-award"></i> Overall Experience</span>
+                        <span class="overall-star-score" id="overallRatingScore">0.0 / 5</span>
+                    </div>
+                    <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Overall trip star rating">
+                        <button type="button" class="star-btn" data-star="1" aria-label="1 star"><i class="fa-regular fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="2" aria-label="2 stars"><i class="fa-regular fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="3" aria-label="3 stars"><i class="fa-regular fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="4" aria-label="4 stars"><i class="fa-regular fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="5" aria-label="5 stars"><i class="fa-regular fa-star"></i></button>
+                    </div>
+                    <span class="star-rating-caption" id="starRatingCaption">Rate each aspect below or tap overall stars</span>
+                </div>
+
+                <div class="category-ratings-section">
+                    <label class="cat-section-title"><i class="fa-solid fa-sliders"></i> Rate Each Aspect</label>
+                    <div class="category-ratings-list" id="categoryRatingsList">
+                        <div class="cat-rating-row" data-cat="views">
+                            <div class="cat-rating-info">
+                                <span class="cat-rating-icon"><i class="fa-solid fa-mountain-sun"></i></span>
+                                <span>Views &amp; Atmosphere</span>
+                            </div>
+                            <div class="cat-stars" role="radiogroup" aria-label="Views and Atmosphere rating">
+                                <button type="button" class="cat-star-btn" data-star="1"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="2"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="3"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="4"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="5"><i class="fa-regular fa-star"></i></button>
+                                <span class="cat-score-pill" data-score-for="views">–</span>
+                            </div>
+                        </div>
+
+                        <div class="cat-rating-row" data-cat="budget">
+                            <div class="cat-rating-info">
+                                <span class="cat-rating-icon"><i class="fa-solid fa-wallet"></i></span>
+                                <span>Value for Budget</span>
+                            </div>
+                            <div class="cat-stars" role="radiogroup" aria-label="Value for Budget rating">
+                                <button type="button" class="cat-star-btn" data-star="1"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="2"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="3"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="4"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="5"><i class="fa-regular fa-star"></i></button>
+                                <span class="cat-score-pill" data-score-for="budget">–</span>
+                            </div>
+                        </div>
+
+                        <div class="cat-rating-row" data-cat="agency">
+                            <div class="cat-rating-info">
+                                <span class="cat-rating-icon"><i class="fa-solid fa-briefcase"></i></span>
+                                <span>Agency &amp; Service</span>
+                            </div>
+                            <div class="cat-stars" role="radiogroup" aria-label="Agency and Service rating">
+                                <button type="button" class="cat-star-btn" data-star="1"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="2"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="3"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="4"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="5"><i class="fa-regular fa-star"></i></button>
+                                <span class="cat-score-pill" data-score-for="agency">–</span>
+                            </div>
+                        </div>
+
+                        <div class="cat-rating-row" data-cat="food">
+                            <div class="cat-rating-info">
+                                <span class="cat-rating-icon"><i class="fa-solid fa-utensils"></i></span>
+                                <span>Food &amp; Dining</span>
+                            </div>
+                            <div class="cat-stars" role="radiogroup" aria-label="Food and Dining rating">
+                                <button type="button" class="cat-star-btn" data-star="1"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="2"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="3"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="4"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="5"><i class="fa-regular fa-star"></i></button>
+                                <span class="cat-score-pill" data-score-for="food">–</span>
+                            </div>
+                        </div>
+
+                        <div class="cat-rating-row" data-cat="comfort">
+                            <div class="cat-rating-info">
+                                <span class="cat-rating-icon"><i class="fa-solid fa-bed"></i></span>
+                                <span>Stay &amp; Comfort</span>
+                            </div>
+                            <div class="cat-stars" role="radiogroup" aria-label="Stay and Comfort rating">
+                                <button type="button" class="cat-star-btn" data-star="1"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="2"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="3"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="4"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="cat-star-btn" data-star="5"><i class="fa-regular fa-star"></i></button>
+                                <span class="cat-score-pill" data-score-for="comfort">–</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="reviewComment"><i class="fa-regular fa-comment-dots"></i> Short Review (optional)</label>
+                    <textarea id="reviewComment" rows="3" placeholder="Share your favorite highlight or a quick tip..."></textarea>
+                </div>
+
+                <div class="modal-form-actions">
+                    <button type="button" class="secondary-action-btn" id="cancelReviewBtn">Maybe Later</button>
+                    <button type="submit" class="primary-action-btn" id="saveReviewBtn">
+                        <i class="fa-solid fa-star"></i> Save Rating
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- PACKING & PREP CHECKLIST MODAL -->
+<div class="modal-overlay" id="checklistModal">
+    <div class="modal-box checklist-modal">
+        <button class="close-modal" id="closeChecklistBtn" type="button" aria-label="Close checklist">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-content">
+            <p class="eyebrow">PRE-TRIP PREPARATION</p>
+            <h2 id="checklistModalTitle">Trip Checklist</h2>
+            <p class="muted" id="checklistProgressText">0 of 5 essentials ready</p>
+
+            <div class="target-progress-track checklist-progress-bar">
+                <div class="target-progress-fill" id="checklistProgressFill" style="width: 0%;"></div>
+            </div>
+
+            <div class="checklist-items" id="checklistItems"></div>
+
+            <form id="addChecklistForm" class="add-checklist-form">
+                <input type="text" id="newChecklistInput" placeholder="Add a custom packing or prep item..." required>
+                <button type="submit" class="primary-action-btn">
+                    <i class="fa-solid fa-plus"></i> Add
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/safarly-utils.js?v=22"></script>
+<script src="js/data.js?v=13"></script>
+<script src="js/account-menu.js?v=11"></script>
+<script src="js/trips.js?v=18"></script>
+<script src="js/rag-knowledge.js?v=11"></script>
+<script src="js/rag-chat.js?v=11"></script>
+</body>
+</html>

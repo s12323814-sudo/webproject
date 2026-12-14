@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safarly | About Us</title>
+    <link rel="icon" type="image/svg+xml" href="images/safarly-icon.svg">
+    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="css/enhancements.css?v=22">
+    <link rel="stylesheet" href="css/about.css?v=11">
+    <link rel="stylesheet" href="css/rag-chat.css?v=11">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,500..600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app page-app" id="mainApp">
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+        <a href="index.html" class="brand dark-brand">
+            <span class="brand-emblem" aria-hidden="true"><svg class="brand-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.55"/><path d="M16 5.5L18.9 13.1L26.5 16L18.9 18.9L16 26.5L13.1 18.9L5.5 16L13.1 13.1L16 5.5Z" fill="currentColor"/><circle cx="16" cy="16" r="2.3" fill="#17342b"/></svg></span>
+            <span class="brand-wordmark">Safar<span class="brand-accent">ly</span></span>
+        </a>
+
+        <div class="top-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="searchInput" placeholder="Explore Safarly..." readonly onclick="window.location.href='index.html#destinations'">
+        </div>
+
+        <div class="top-actions">
+            <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Change theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button class="icon-btn" id="notificationsBtn" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <button class="profile-avatar" id="profileAvatar" aria-label="My Profile">
+                T
+            </button>
+
+            <button class="logout-btn" id="logoutBtn">Log out</button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <p class="side-title">MENU</p>
+            <a href="index.html" class="side-link" data-page="home">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a href="experiences.html" class="side-link" data-page="experiences">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Experiences
+            </a>
+            <a href="favorites.html" class="side-link" data-page="favorites">
+                <i class="fa-regular fa-heart"></i> Favorites
+                <span class="nav-badge" data-badge="favorites" hidden>0</span>
+            </a>
+            <a href="trips.html" class="side-link" data-page="trips">
+                <i class="fa-regular fa-calendar"></i> My Trips
+                <span class="nav-badge" data-badge="trips" hidden>0</span>
+            </a>
+            <a href="about.html" class="side-link active" data-page="about">
+                <i class="fa-regular fa-circle-question"></i> About
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="travel-tip">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <h3>Our Mission</h3>
+                    <p>Making travel discovery and budget planning effortless for every explorer.</p>
+                </div>
+                <a href="profile.html" class="side-link">
+                    <i class="fa-regular fa-user"></i> My Profile
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <!-- HERO -->
+            <section class="about-hero">
+                <img src="images/hero-about.jpg" alt="Scenic mountain landscape">
+                <div class="about-hero-overlay">
+                    <span class="banner-label">ABOUT SAFARLY</span>
+                    <h1>Designed for travelers who<br>collect <span class="hero-accent">moments</span>, not things<span>.</span></h1>
+                    <p>Safarly brings destination discovery, curated local experiences, favorites, and smart trip budgeting together in one calm, editorial space.</p>
+                    <div class="about-hero-actions">
+                        <a href="trips.html" class="about-cta-primary">
+                            Start Planning a Trip <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="experiences.html" class="about-cta-ghost">
+                            Explore Experiences
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LIVE STATS STRIP -->
+            <section class="about-stats-strip">
+                <div class="about-stat">
+                    <strong id="aboutStatDestinations">12</strong>
+                    <span>Curated Destinations</span>
+                </div>
+                <div class="about-stat">
+                    <strong id="aboutStatExperiences">10</strong>
+                    <span>Local Experiences</span>
+                </div>
+                <div class="about-stat">
+                    <strong id="aboutStatTrips">00</strong>
+                    <span>Your Planned Trips</span>
+                </div>
+                <div class="about-stat">
+                    <strong id="aboutStatFavorites">00</strong>
+                    <span>Your Saved Favorites</span>
+                </div>
+            </section>
+
+            <!-- HOW IT WORKS -->
+            <section class="about-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">HOW IT WORKS</p>
+                        <h2>From inspiration to itinerary in 3 steps</h2>
+                    </div>
+                </div>
+
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <span class="step-num">01</span>
+                        <h3>Discover &amp; Save</h3>
+                        <p class="muted">Browse handpicked destinations by popularity or price, inspect photo galleries, and bookmark your top choices to Favorites.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-num">02</span>
+                        <h3>Plan &amp; Calculate Budget</h3>
+                        <p class="muted">Create trips in My Trips, choose departure cities and travel agencies, and split costs across transport, stays, meals, and activities.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <span class="step-num">03</span>
+                        <h3>Experience &amp; Remember</h3>
+                        <p class="muted">Attach curated local experiences by category to your trip itinerary, and document your favorite travel memories in your profile.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- CORE VALUES -->
+            <section class="about-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">WHY SAFARLY</p>
+                        <h2>Built around clarity &amp; comfort</h2>
+                    </div>
+                </div>
+
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fa-solid fa-calculator"></i>
+                        <h3>Transparent Cost Estimates</h3>
+                        <p class="muted">Real-time per-person and per-day breakdowns help you compare options before committing to any booking.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <h3>Categorized Experiences</h3>
+                        <p class="muted">Filter adventures, culinary workshops, cultural heritage walks, and wellness retreats effortlessly.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <i class="fa-solid fa-hard-drive"></i>
+                        <h3>Instant Local Persistence</h3>
+                        <p class="muted">Your trips, favorites, memories, and budget limits stay saved automatically in your browser's LocalStorage.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                        <h3>Adaptive Light &amp; Dark Theme</h3>
+                        <p class="muted">Seamless light ivory and deep midnight palettes carry across every page of your travel workspace.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MEET THE TEAM -->
+            <section class="about-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">COLLABORATIVE ARCHITECTURE</p>
+                        <h2>Meet the Team Behind Safarly</h2>
+                    </div>
+                </div>
+
+                <div class="team-grid">
+                    <article class="team-card">
+                        <div class="team-avatar">D</div>
+                        <div class="team-body">
+                            <span class="team-role">Team Member 1 · Discovery Lead</span>
+                            <h3>Explore &amp; Discover</h3>
+                            <p class="muted">Leads the authentication flow, visual foundation, Home dashboard, destination search &amp; filters, destination details modal, and travel memories.</p>
+                            <div class="team-tags">
+                                <span>Home &amp; Auth</span>
+                                <span>Explore &amp; Search</span>
+                                <span>Destination Details</span>
+                                <span>Shared Styles</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="team-card featured">
+                        <div class="team-avatar gold">J</div>
+                        <div class="team-body">
+                            <span class="team-role">Team Member 2 · Journey Lead</span>
+                            <h3>Plan &amp; Experience</h3>
+                            <p class="muted">Leads the complete trip-planning workspace, interactive budget calculator, categorized experiences catalog, unified favorites system, and About hub.</p>
+                            <div class="team-tags">
+                                <span>My Trips &amp; Budget</span>
+                                <span>Experiences</span>
+                                <span>Favorites</span>
+                                <span>About &amp; Data Layer</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- FAQ & CONTACT -->
+            <section class="about-bottom-grid">
+                <div class="faq-panel">
+                    <p class="eyebrow">FREQUENTLY ASKED</p>
+                    <h2>Quick Answers</h2>
+
+                    <div class="faq-list">
+                        <div class="faq-item open">
+                            <button type="button" class="faq-question" aria-expanded="true">
+                                <span>Are the trip prices confirmed bookings?</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>No — Safarly provides transparent, customizable cost estimates so you can plan your transport, hotel, meals, and activities before booking with your preferred agency.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Where are my trips and favorites saved?</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Everything is stored securely in your browser's LocalStorage, syncing live across Home, My Trips, Experiences, and Favorites with zero backend setup required.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Can I attach curated experiences to an existing trip?</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Yes! Open any experience on the Experiences page, pick one of your planned trips, and Safarly will attach it and update your trip's activity budget automatically.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>How do I set a personal travel budget limit?</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>On the My Trips page, click "Set Budget Limit" at the top right to define your overall spending goal and watch the live progress bar adjust as you plan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-panel">
+                    <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
+                    <h2>Send Feedback</h2>
+                    <p class="muted">Have a destination suggestion or travel tip? Leave us a note below.</p>
+
+                    <form id="aboutContactForm" class="about-contact-form">
+                        <label for="contactName">Your Name</label>
+                        <input type="text" id="contactName" placeholder="e.g. Sara Ahmad" required>
+
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail" placeholder="you@example.com" required>
+
+                        <label for="contactTopic">Topic</label>
+                        <select id="contactTopic">
+                            <option value="Destination Suggestion">Suggest a Destination</option>
+                            <option value="Experience Idea">Suggest an Experience</option>
+                            <option value="General Feedback">General Feedback</option>
+                            <option value="Collaboration">Team &amp; Project Inquiry</option>
+                        </select>
+
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" rows="4" placeholder="Tell us what you'd love to see on Safarly..." required></textarea>
+
+                        <button type="submit" class="about-submit-btn">
+                            Send Message <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>✦ Safarly</span>
+                <p>Discover more. Experience more. Live more.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="index.html" data-page="home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="experiences.html" data-page="experiences">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Experiences</span>
+        </a>
+        <a href="trips.html" data-page="trips">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Trips</span>
+        </a>
+        <a href="favorites.html" data-page="favorites">
+            <i class="fa-regular fa-heart"></i>
+            <span>Favorites</span>
+        </a>
+        <a href="about.html" class="active" data-page="about">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>About</span>
+        </a>
+    </nav>
+</div>
+
+<script src="js/safarly-utils.js?v=22"></script>
+<script src="js/data.js?v=11"></script>
+<script src="js/account-menu.js?v=11"></script>
+<script>
+    if (window.TravelVibeData) {
+        window.TravelVibeData.initSharedShell("about");
+    }
+</script>
+<script src="js/rag-knowledge.js?v=11"></script>
+<script src="js/rag-chat.js?v=11"></script>
+</body>
+</html>

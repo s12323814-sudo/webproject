@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safarly | My Favorites</title>
+    <link rel="icon" type="image/svg+xml" href="images/safarly-icon.svg">
+    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="css/enhancements.css?v=22">
+    <link rel="stylesheet" href="css/favorites.css?v=11">
+    <link rel="stylesheet" href="css/rag-chat.css?v=11">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,500..600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app page-app" id="mainApp">
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+        <a href="index.html" class="brand dark-brand">
+            <span class="brand-emblem" aria-hidden="true"><svg class="brand-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.55"/><path d="M16 5.5L18.9 13.1L26.5 16L18.9 18.9L16 26.5L13.1 18.9L5.5 16L13.1 13.1L16 5.5Z" fill="currentColor"/><circle cx="16" cy="16" r="2.3" fill="#17342b"/></svg></span>
+            <span class="brand-wordmark">Safar<span class="brand-accent">ly</span></span>
+        </a>
+
+        <div class="top-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="searchInput" placeholder="Search saved destinations & experiences...">
+        </div>
+
+        <div class="top-actions">
+            <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Change theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button class="icon-btn" id="notificationsBtn" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <button class="profile-avatar" id="profileAvatar" aria-label="My Profile">
+                T
+            </button>
+
+            <button class="logout-btn" id="logoutBtn">Log out</button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <p class="side-title">MENU</p>
+            <a href="index.html" class="side-link" data-page="home">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a href="experiences.html" class="side-link" data-page="experiences">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Experiences
+            </a>
+            <a href="favorites.html" class="side-link active" data-page="favorites">
+                <i class="fa-regular fa-heart"></i> Favorites
+                <span class="nav-badge" data-badge="favorites" hidden>0</span>
+            </a>
+            <a href="trips.html" class="side-link" data-page="trips">
+                <i class="fa-regular fa-calendar"></i> My Trips
+                <span class="nav-badge" data-badge="trips" hidden>0</span>
+            </a>
+            <a href="about.html" class="side-link" data-page="about">
+                <i class="fa-regular fa-circle-question"></i> About
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="travel-tip">
+                    <i class="fa-solid fa-heart"></i>
+                    <h3>Curate Your List</h3>
+                    <p>Save dream places here, then turn any favorite into a planned trip in one click.</p>
+                </div>
+                <a href="profile.html" class="side-link">
+                    <i class="fa-regular fa-user"></i> My Profile
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <!-- HEADER -->
+            <section class="fav-header">
+                <div>
+                    <p class="eyebrow">WISHLIST · SAVED COLLECTION</p>
+                    <h1>My Favorites<span>.</span></h1>
+                    <p class="muted">All your hearted destinations and saved experiences in one place — synced automatically with Home and My Trips.</p>
+                </div>
+                <div class="fav-header-actions">
+                    <button type="button" class="clear-fav-btn" id="clearAllFavBtn" hidden>
+                        <i class="fa-regular fa-trash-can"></i> Clear All
+                    </button>
+                    <a href="trips.html" class="plan-link-btn">
+                        <i class="fa-regular fa-calendar"></i> Go to My Trips
+                    </a>
+                </div>
+            </section>
+
+            <!-- SUMMARY STRIP -->
+            <section class="fav-summary-grid">
+                <div class="fav-stat-card">
+                    <span class="fav-stat-icon"><i class="fa-solid fa-earth-americas"></i></span>
+                    <div>
+                        <small>Saved Destinations</small>
+                        <strong id="favDestCount">0</strong>
+                    </div>
+                </div>
+                <div class="fav-stat-card">
+                    <span class="fav-stat-icon gold"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    <div>
+                        <small>Saved Experiences</small>
+                        <strong id="favExpCount">0</strong>
+                    </div>
+                </div>
+                <div class="fav-stat-card">
+                    <span class="fav-stat-icon"><i class="fa-solid fa-coins"></i></span>
+                    <div>
+                        <small>Combined Starting Estimate</small>
+                        <strong id="favTotalValue">$0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOLBAR -->
+            <section class="fav-collection-section">
+                <div class="fav-toolbar">
+                    <div class="filters" id="favTabButtons">
+                        <button class="filter-btn active" data-tab="all" type="button">
+                            <i class="fa-solid fa-heart"></i> All Saved
+                        </button>
+                        <button class="filter-btn" data-tab="destinations" type="button">
+                            <i class="fa-solid fa-location-dot"></i> Destinations
+                        </button>
+                        <button class="filter-btn" data-tab="experiences" type="button">
+                            <i class="fa-solid fa-sparkles"></i> Experiences
+                        </button>
+                    </div>
+
+                    <div class="sort-control">
+                        <label for="favSort">Sort by</label>
+                        <select id="favSort">
+                            <option value="popular">Most Popular</option>
+                            <option value="price-asc">Lowest Price</option>
+                            <option value="price-desc">Highest Price</option>
+                            <option value="name">Name (A–Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SAVED ITEMS GRID -->
+                <div class="favorites-grid" id="favoritesGrid"></div>
+
+                <!-- EMPTY STATE -->
+                <div class="fav-empty-state" id="favEmptyState" hidden>
+                    <div class="empty-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </div>
+                    <h3 id="favEmptyTitle">Your favorites list is empty</h3>
+                    <p class="muted" id="favEmptyDesc">
+                        Tap the heart icon on any destination or experience to bookmark it here for future trip planning.
+                    </p>
+                    <div class="fav-empty-links">
+                        <a href="index.html#destinations" class="plan-link-btn">
+                            <i class="fa-regular fa-compass"></i> Explore Destinations
+                        </a>
+                        <a href="experiences.html" class="secondary-link-btn">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Browse Experiences
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUICK DISCOVER SUGGESTIONS -->
+            <section class="quick-picks-section" id="quickPicksSection">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">QUICK ADD TO WISHLIST</p>
+                        <h2>Suggested Destinations</h2>
+                    </div>
+                    <span id="quickPicksHint">One-click save synced with Home</span>
+                </div>
+                <div class="quick-picks-grid" id="quickPicksGrid"></div>
+            </section>
+
+            <footer class="footer">
+                <span>✦ Safarly</span>
+                <p>Discover more. Experience more. Live more.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="index.html" data-page="home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="experiences.html" data-page="experiences">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Experiences</span>
+        </a>
+        <a href="trips.html" data-page="trips">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Trips</span>
+        </a>
+        <a href="favorites.html" class="active" data-page="favorites">
+            <i class="fa-regular fa-heart"></i>
+            <span>Favorites</span>
+        </a>
+        <a href="about.html" data-page="about">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>About</span>
+        </a>
+    </nav>
+</div>
+
+<!-- QUICK DESTINATION PREVIEW MODAL -->
+<div class="modal-overlay" id="favPreviewModal">
+    <div class="modal-box details-modal">
+        <button class="close-modal" id="closeFavPreviewBtn" type="button" aria-label="Close preview">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="details-gallery" id="favPreviewGallery"></div>
+
+        <div class="modal-content">
+            <p class="eyebrow" id="favPreviewCategory"></p>
+            <h2 id="favPreviewName">Destination Name</h2>
+            <p id="favPreviewDesc" class="muted"></p>
+
+            <div class="details-stats">
+                <div><i class="fa-solid fa-eye"></i> <span id="favPreviewVisits"></span></div>
+                <div><i class="fa-solid fa-location-dot"></i> <span id="favPreviewCountry"></span></div>
+                <div><i class="fa-regular fa-sun"></i> <span id="favPreviewBestTime"></span></div>
+            </div>
+
+            <div id="favPreviewWeatherCard" class="live-weather-card" hidden></div>
+
+            <div class="preview-actions">
+                <a href="trips.html" class="plan-link-btn" id="favPreviewPlanLink">
+                    <i class="fa-solid fa-suitcase-rolling"></i> Plan Trip &amp; Estimate Budget
+                </a>
+                <button type="button" class="clear-fav-btn" id="favPreviewRemoveBtn">
+                    <i class="fa-solid fa-heart-crack"></i> Remove from Favorites
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CLEAR ALL CONFIRM MODAL -->
+<div class="modal-overlay" id="clearFavModal">
+    <div class="modal-box confirm-clear-modal">
+        <button class="close-modal" id="closeClearFavBtn" type="button" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-content">
+            <div class="empty-heart danger">
+                <i class="fa-regular fa-trash-can"></i>
+            </div>
+            <h2>Clear all favorites?</h2>
+            <p class="muted">This will remove all saved destinations and bookmarked experiences from your wishlist.</p>
+            <div class="confirm-actions">
+                <button type="button" class="secondary-link-btn" id="cancelClearFavBtn">Cancel</button>
+                <button type="button" class="confirm-danger-btn" id="confirmClearFavBtn">Clear Everything</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/safarly-utils.js?v=22"></script>
+<script src="js/data.js?v=11"></script>
+<script src="js/account-menu.js?v=11"></script>
+<script src="js/favorites.js?v=11"></script>
+<script src="js/rag-knowledge.js?v=11"></script>
+<script src="js/rag-chat.js?v=11"></script>
+</body>
+</html>
